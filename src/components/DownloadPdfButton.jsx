@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useAlternatePageUtils } from '@docusaurus/theme-common/internal';
@@ -13,6 +13,18 @@ export default function DownloadPdfButton({ label, showEverywhere = false, class
   const { currentLocale, defaultLocale, locales, localeConfigs } = i18n;
   const alternatePageUtils = useAlternatePageUtils();
   const [isGenerating, setIsGenerating] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
   
   // Detection logic
   let isUserModule = showEverywhere;
@@ -49,20 +61,21 @@ export default function DownloadPdfButton({ label, showEverywhere = false, class
       ? globalBaseUrl
       : `${globalBaseUrl}${targetLocale}/`;
 
-    const pathSuffix = alternateUrl.startsWith('pathname://')
+    const rawSuffix = alternateUrl.startsWith('pathname://')
       ? alternateUrl.substring('pathname://'.length).replace(targetBaseUrl, '')
       : alternateUrl.replace(targetBaseUrl, '');
+    const pathSuffix = rawSuffix.replace(/^\/+/, '');
 
     // Only user module docs and the homepage are translated;
-    // other pages redirect to the introduction page.
+    // other pages redirect to the overview page.
     const isUserModuleOnTarget = pathSuffix.startsWith('docs/user') || pathSuffix.startsWith('full-manual');
-    const isHomePage = pathSuffix === '' || pathSuffix === '/';
+    const isHomePage = pathSuffix === '';
 
     let finalUrl;
     if (isUserModuleOnTarget || isHomePage) {
       finalUrl = alternateUrl;
     } else {
-      finalUrl = `pathname://${targetBaseUrl}docs/user/introduction`;
+      finalUrl = `pathname://${targetBaseUrl}docs/user/overview`;
     }
 
     // Append search and hash from the current URL
@@ -166,8 +179,13 @@ export default function DownloadPdfButton({ label, showEverywhere = false, class
           La version française est traduite automatiquement de l'anglais. // La versión en español se traduce automáticamente del inglés. // A versão em português é traduzida automaticamente do inglês.
         </span>
       )}
-      <div className="dropdown dropdown--hoverable no-print">
+      <div 
+        ref={dropdownRef} 
+        className={`dropdown dropdown--hoverable no-print ${dropdownOpen ? 'dropdown--show' : ''}`}
+      >
         <button 
+          type="button"
+          onClick={() => setDropdownOpen((prev) => !prev)}
           className="button button--sm button--outline button--primary"
           style={{
             display: 'inline-flex',
@@ -189,6 +207,7 @@ export default function DownloadPdfButton({ label, showEverywhere = false, class
               <a 
                 className={`dropdown__link ${l === currentLocale ? 'dropdown__link--active' : ''}`}
                 href={getLocalePath(l)}
+                onClick={() => setDropdownOpen(false)}
                 style={{ cursor: 'pointer' }}
               >
                 {localeConfigs[l].label}

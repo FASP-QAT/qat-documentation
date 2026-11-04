@@ -45,23 +45,24 @@ export default function LocaleDropdownNavbarItem({
       ? globalBaseUrl 
       : `${globalBaseUrl}${locale}/`;
 
-    const pathSuffix = alternateUrl.startsWith('pathname://')
+    const rawSuffix = alternateUrl.startsWith('pathname://')
       ? alternateUrl.substring('pathname://'.length).replace(targetBaseUrl, '')
       : alternateUrl.replace(targetBaseUrl, '');
+    const pathSuffix = rawSuffix.replace(/^\/+/, '');
 
     // Determine if this page exists in the target locale.
     // Only user module docs and the homepage are translated;
-    // other pages (developer, product, API) should redirect to the introduction page.
+    // other pages (developer, product, API) should redirect to the overview page.
     const isUserModule = pathSuffix.startsWith('docs/user') || pathSuffix.startsWith('full-manual');
-    const isHomePage = pathSuffix === '' || pathSuffix === '/';
+    const isHomePage = pathSuffix === '';
 
     let finalUrl;
     if (isUserModule || isHomePage) {
       // Page exists in this locale — use the Docusaurus-generated URL as-is
       finalUrl = alternateUrl;
     } else {
-      // Page doesn't exist in this locale — redirect to the introduction page
-      finalUrl = `pathname://${targetBaseUrl}docs/user/introduction`;
+      // Page doesn't exist in this locale — redirect to the overview page
+      finalUrl = `pathname://${targetBaseUrl}docs/user/overview`;
     }
 
     // Append search and hash from the current URL

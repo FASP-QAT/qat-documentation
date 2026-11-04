@@ -55,40 +55,71 @@ def translate_markdown():
             for i, block in enumerate(style_blocks):
                 body = body.replace(block, f'[{{ZXCSTYLE{i}ZXC}}]')
 
-            # 2b. Protect multi-line HTML/JSX blocks (<div>...</div>, <table>...</table>, <ol>...</ol>)
-            # These are blocks that span multiple lines and contain JSX attributes like style={{...}}
-            multiline_html_blocks = []
-            for tag_name in ['div', 'table', 'ol']:
+            # 2a. Protect SVGs (Protects all vector XML code from translation)
+            svg_blocks = list(set(re.findall(r'<svg\b[^>]*>[\s\S]*?</svg>', body, re.IGNORECASE)))
+            for i, block in enumerate(svg_blocks):
+                body = body.replace(block, f'[{{ZXCSVG{i}ZXC}}]')
+
+            # 2b. Translate & Protect HTML Tables (Translates cells while preserving table structure & JSX styles)
+            html_table_blocks = []
+            for match in re.finditer(r'^\s*<table\b[^>]*>[\s\S]*?</table>\s*$', body, re.MULTILINE | re.IGNORECASE):
+                html_table_blocks.append(match.group())
+            html_table_blocks = sorted(set(html_table_blocks), key=len, reverse=True)
+            translated_tables = []
+            for i, tbl in enumerate(html_table_blocks):
+                # Translate inner contents of <th> and <td>
+                def replace_cell(m):
+                    open_tag, content, close_tag = m.group(1), m.group(2), m.group(3)
+                    if content.strip():
+                        # Protect inner tags like <br/>, <b>, <strong>
+                        itags = list(set(re.findall(r'<[a-zA-Z\/](?:[^>"\']|"[^"]*"|\'[^\']*\')*>', content)))
+                        temp = content
+                        for idx, it in enumerate(itags):
+                            temp = temp.replace(it, f'[{{ZXCTBLTAG{idx}ZXC}}]')
+                        trans = translate_with_retry(translator, temp)
+                        for idx, it in enumerate(itags):
+                            fixed = re.sub(r'</?br\b[^>]*>', '<br />', it, flags=re.IGNORECASE)
+                            pat = re.compile(rf'\[{{\s*Z\s*X\s*C\s*T\s*B\s*L\s*T\s*A\s*G\s*{idx}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
+                            trans = pat.sub(lambda m, t=fixed: t, trans)
+                        return f"{open_tag}{trans}{close_tag}"
+                    return m.group(0)
+
+                t_translated = re.sub(r'(<th\b[^>]*>)([\s\S]*?)(</th>)', replace_cell, tbl, flags=re.IGNORECASE)
+                t_translated = re.sub(r'(<td\b[^>]*>)([\s\S]*?)(</td>)', replace_cell, t_translated, flags=re.IGNORECASE)
+                translated_tables.append(t_translated)
+                body = body.replace(tbl, f'[{{ZXCTBL{i}ZXC}}]')
+
+            # 2c. Translate & Protect HTML Lists (<ol> and <ul>)
+            html_list_blocks = []
+            for tag_name in ['ol', 'ul']:
                 pattern = re.compile(
                     rf'^\s*<{tag_name}\b[^>]*>[\s\S]*?</{tag_name}>\s*$',
                     re.MULTILINE | re.IGNORECASE
                 )
                 for match in pattern.finditer(body):
-                    multiline_html_blocks.append(match.group())
-            # Sort by length descending so we replace longer blocks first (avoids partial replacements)
-            multiline_html_blocks = sorted(set(multiline_html_blocks), key=len, reverse=True)
-            for i, block in enumerate(multiline_html_blocks):
-                body = body.replace(block, f'[{{ZXCBLOCK{i}ZXC}}]')
+                    html_list_blocks.append(match.group())
+            html_list_blocks = sorted(set(html_list_blocks), key=len, reverse=True)
+            translated_lists = []
+            for i, lst in enumerate(html_list_blocks):
+                # Translate inner contents of each <li>...</li>
+                def replace_li(m):
+                    open_tag, content, close_tag = m.group(1), m.group(2), m.group(3)
+                    if content.strip():
+                        itags = list(set(re.findall(r'<[a-zA-Z\/](?:[^>"\']|"[^"]*"|\'[^\']*\')*>', content)))
+                        temp = content
+                        for idx, it in enumerate(itags):
+                            temp = temp.replace(it, f'[{{ZXCLISTAG{idx}ZXC}}]')
+                        trans = translate_with_retry(translator, temp)
+                        for idx, it in enumerate(itags):
+                            fixed = re.sub(r'</?br\b[^>]*>', '<br />', it, flags=re.IGNORECASE)
+                            pat = re.compile(rf'\[{{\s*Z\s*X\s*C\s*L\s*I\s*S\s*T\s*A\s*G\s*{idx}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
+                            trans = pat.sub(lambda m, t=fixed: t, trans)
+                        return f"{open_tag}{trans}{close_tag}"
+                    return m.group(0)
 
-            # 2c. Protect entire HTML-heavy lines (lines that are predominantly inline HTML)
-            # These are single lines like: <ul><li><strong>Notes:</strong><ul>.....</ul></li></ul>
-            html_heavy_lines = []
-            for line in body.split('\n'):
-                stripped = line.strip()
-                if not stripped:
-                    continue
-                # Line starts with < and contains nested tags — treat as atomic
-                if stripped.startswith('<') and stripped.endswith('>') and len(stripped) > 50:
-                    html_heavy_lines.append(line)
-                # Line contains multiple HTML tags and most content is inside tags
-                elif stripped.count('<') >= 4 and stripped.count('>') >= 4:
-                    tag_content_len = sum(len(m) for m in re.findall(r'<[^>]+>', stripped))
-                    if tag_content_len > len(stripped) * 0.3:
-                        html_heavy_lines.append(line)
-            # Sort by length descending to replace longer lines first
-            html_heavy_lines = sorted(set(html_heavy_lines), key=len, reverse=True)
-            for i, line in enumerate(html_heavy_lines):
-                body = body.replace(line, f'[{{ZXCHEAVY{i}ZXC}}]')
+                l_translated = re.sub(r'(<li\b[^>]*>)([\s\S]*?)(</li>)', replace_li, lst, flags=re.IGNORECASE)
+                translated_lists.append(l_translated)
+                body = body.replace(lst, f'[{{ZXCLIST{i}ZXC}}]')
 
             # 3. Protect Markdown Code Blocks (```code```)
             code_blocks = list(set(re.findall(r'```[\s\S]*?```', body)))
@@ -230,15 +261,20 @@ def translate_markdown():
                 pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*S\s*T\s*Y\s*L\s*E\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
                 translated_body = pattern.sub(lambda m, t=block: t, translated_body)
 
-            # Restore HTML-heavy lines (single lines with dense inline HTML)
-            for i, line in enumerate(html_heavy_lines):
-                pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*H\s*E\s*A\s*V\s*Y\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
-                translated_body = pattern.sub(lambda m, t=line: t, translated_body)
+            # Restore SVGs
+            for i, svg in enumerate(svg_blocks):
+                pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*S\s*V\s*G\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
+                translated_body = pattern.sub(lambda m, t=svg: t, translated_body)
 
-            # Restore multi-line HTML blocks (<div>...</div>, <table>...</table>, <ol>...</ol>)
-            for i, block in enumerate(multiline_html_blocks):
-                pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*B\s*L\s*O\s*C\s*K\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
-                translated_body = pattern.sub(lambda m, t=block: t, translated_body)
+            # Restore Translated Tables
+            for i, tbl in enumerate(translated_tables):
+                pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*T\s*B\s*L\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
+                translated_body = pattern.sub(lambda m, t=tbl: t, translated_body)
+
+            # Restore Translated Lists
+            for i, lst in enumerate(translated_lists):
+                pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*L\s*I\s*S\s*T\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
+                translated_body = pattern.sub(lambda m, t=lst: t, translated_body)
 
             # Restore Comparisons as safe entities for MDX compatibility
             for i, comp in enumerate(comparisons):
