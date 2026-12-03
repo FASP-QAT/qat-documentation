@@ -139,6 +139,8 @@ def translate_markdown():
 
     print(f"\n📋 Documents to translate ({len(pending_files)}/{len(files_to_process)}): {', '.join(pending_files)}")
 
+    failed_files = set()
+
     for lang_code, lang_name in target_languages.items():
         print(f"\n{'='*50}")
         print(f"🌍 STARTING TRANSLATIONS FOR: {lang_name.upper()} ({lang_code})")
@@ -150,6 +152,8 @@ def translate_markdown():
         translator = GoogleTranslator(source='en', target=lang_code)
         
         for filename in pending_files:
+            global _current_file_failed
+            _current_file_failed = False
             target_file = os.path.join(target_dir, filename)
             print(f"\n📄 Processing: {filename} -> {lang_code}...")
             with open(os.path.join(source_dir, filename), 'r', encoding='utf-8') as f:
@@ -174,51 +178,50 @@ def translate_markdown():
             for i, block in enumerate(svg_blocks):
                 body = body.replace(block, f'[{{ZXCSVG{i}ZXC}}]')
 
-            # 2b. Translate & Protect HTML Tables (Translates cells in fast batches while preserving table structure & JSX styles)
+            # 2b. Translate & Protect HTML Tables (Document-wide fast batch translation)
             html_table_blocks = []
             for match in re.finditer(r'^\s*<table\b[^>]*>[\s\S]*?</table>\s*$', body, re.MULTILINE | re.IGNORECASE):
                 html_table_blocks.append(match.group())
             html_table_blocks = sorted(set(html_table_blocks), key=len, reverse=True)
-            translated_tables = []
-            for i, tbl in enumerate(html_table_blocks):
+            
+            all_cells = []
+            for tbl_idx, tbl in enumerate(html_table_blocks):
                 cell_pattern = re.compile(r'(<t[dh]\b[^>]*>)([\s\S]*?)(</t[dh]>)', re.IGNORECASE)
-                cell_matches = list(cell_pattern.finditer(tbl))
-                
-                # Protect inner HTML tags in each cell
-                protected_cell_texts = []
-                cell_itags_list = []
-                for m in cell_matches:
+                for m in cell_pattern.finditer(tbl):
                     cell_content = m.group(2)
                     itags = list(set(re.findall(r'<[a-zA-Z\/](?:[^>"\']|"[^"]*"|\'[^\']*\')*>', cell_content)))
-                    cell_itags_list.append(itags)
                     temp = cell_content
                     for idx, it in enumerate(itags):
                         temp = temp.replace(it, f'[{{ZXCTBLTAG{idx}ZXC}}]')
-                    protected_cell_texts.append(temp)
-                
-                # Batch translate all cells in this table
-                translated_cell_texts = batch_translate_texts(translator, protected_cell_texts)
-                
-                # Restore inner HTML tags
-                restored_cell_texts = []
-                for trans, itags in zip(translated_cell_texts, cell_itags_list):
-                    for idx, it in enumerate(itags):
+                    all_cells.append({
+                        'tbl_idx': tbl_idx,
+                        'match': m,
+                        'protected_text': temp,
+                        'itags': itags
+                    })
+
+            if all_cells:
+                all_cell_texts = [c['protected_text'] for c in all_cells]
+                translated_all_cells = batch_translate_texts(translator, all_cell_texts)
+                for cell_info, trans in zip(all_cells, translated_all_cells):
+                    for idx, it in enumerate(cell_info['itags']):
                         fixed = re.sub(r'</?br\b[^>]*>', '<br />', it, flags=re.IGNORECASE)
                         pat = re.compile(rf'\[{{\s*Z\s*X\s*C\s*T\s*B\s*L\s*T\s*A\s*G\s*{idx}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
                         trans = pat.sub(lambda m, t=fixed: t, trans)
-                    restored_cell_texts.append(trans)
-                
-                # Reconstruct table from end to start to preserve character offsets
-                t_translated = tbl
-                for m, trans in reversed(list(zip(cell_matches, restored_cell_texts))):
-                    start, end = m.span()
-                    replacement = f"{m.group(1)}{trans}{m.group(3)}"
-                    t_translated = t_translated[:start] + replacement + t_translated[end:]
-                
-                translated_tables.append(t_translated)
-                body = body.replace(tbl, f'[{{ZXCTBL{i}ZXC}}]')
+                    cell_info['translated_text'] = trans
 
-            # 2c. Translate & Protect HTML Lists (<ol> and <ul>)
+            translated_tables = []
+            for tbl_idx, tbl in enumerate(html_table_blocks):
+                tbl_cells = [c for c in all_cells if c['tbl_idx'] == tbl_idx]
+                t_trans = tbl
+                for cell_info in reversed(tbl_cells):
+                    start, end = cell_info['match'].span()
+                    repl = f"{cell_info['match'].group(1)}{cell_info['translated_text']}{cell_info['match'].group(3)}"
+                    t_trans = t_trans[:start] + repl + t_trans[end:]
+                translated_tables.append(t_trans)
+                body = body.replace(tbl, f'[{{ZXCTBL{tbl_idx}ZXC}}]')
+
+            # 2c. Translate & Protect HTML Lists (Document-wide fast batch translation)
             html_list_blocks = []
             for tag_name in ['ol', 'ul']:
                 pattern = re.compile(
@@ -228,44 +231,43 @@ def translate_markdown():
                 for match in pattern.finditer(body):
                     html_list_blocks.append(match.group())
             html_list_blocks = sorted(set(html_list_blocks), key=len, reverse=True)
-            translated_lists = []
-            for i, lst in enumerate(html_list_blocks):
+
+            all_lis = []
+            for list_idx, lst in enumerate(html_list_blocks):
                 li_pattern = re.compile(r'(<li\b[^>]*>)([\s\S]*?)(</li>)', re.IGNORECASE)
-                li_matches = list(li_pattern.finditer(lst))
-                
-                # Protect inner HTML tags in each <li>
-                protected_li_texts = []
-                li_itags_list = []
-                for m in li_matches:
+                for m in li_pattern.finditer(lst):
                     li_content = m.group(2)
                     itags = list(set(re.findall(r'<[a-zA-Z\/](?:[^>"\']|"[^"]*"|\'[^\']*\')*>', li_content)))
-                    li_itags_list.append(itags)
                     temp = li_content
                     for idx, it in enumerate(itags):
                         temp = temp.replace(it, f'[{{ZXCLISTAG{idx}ZXC}}]')
-                    protected_li_texts.append(temp)
-                
-                # Batch translate all <li> in this list
-                translated_li_texts = batch_translate_texts(translator, protected_li_texts)
-                
-                # Restore inner HTML tags
-                restored_li_texts = []
-                for trans, itags in zip(translated_li_texts, li_itags_list):
-                    for idx, it in enumerate(itags):
+                    all_lis.append({
+                        'list_idx': list_idx,
+                        'match': m,
+                        'protected_text': temp,
+                        'itags': itags
+                    })
+
+            if all_lis:
+                all_li_texts = [li['protected_text'] for li in all_lis]
+                translated_all_lis = batch_translate_texts(translator, all_li_texts)
+                for li_info, trans in zip(all_lis, translated_all_lis):
+                    for idx, it in enumerate(li_info['itags']):
                         fixed = re.sub(r'</?br\b[^>]*>', '<br />', it, flags=re.IGNORECASE)
                         pat = re.compile(rf'\[{{\s*Z\s*X\s*C\s*L\s*I\s*S\s*T\s*A\s*G\s*{idx}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
                         trans = pat.sub(lambda m, t=fixed: t, trans)
-                    restored_li_texts.append(trans)
-                
-                # Reconstruct list from end to start
-                l_translated = lst
-                for m, trans in reversed(list(zip(li_matches, restored_li_texts))):
-                    start, end = m.span()
-                    replacement = f"{m.group(1)}{trans}{m.group(3)}"
-                    l_translated = l_translated[:start] + replacement + l_translated[end:]
-                
-                translated_lists.append(l_translated)
-                body = body.replace(lst, f'[{{ZXCLIST{i}ZXC}}]')
+                    li_info['translated_text'] = trans
+
+            translated_lists = []
+            for list_idx, lst in enumerate(html_list_blocks):
+                lst_lis = [li for li in all_lis if li['list_idx'] == list_idx]
+                l_trans = lst
+                for li_info in reversed(lst_lis):
+                    start, end = li_info['match'].span()
+                    repl = f"{li_info['match'].group(1)}{li_info['translated_text']}{li_info['match'].group(3)}"
+                    l_trans = l_trans[:start] + repl + l_trans[end:]
+                translated_lists.append(l_trans)
+                body = body.replace(lst, f'[{{ZXCLIST{list_idx}ZXC}}]')
 
             # 3. Protect Markdown Code Blocks (```code```)
             code_blocks = list(set(re.findall(r'```[\s\S]*?```', body)))
@@ -445,16 +447,24 @@ def translate_markdown():
             # Save the file
             with open(target_file, 'w', encoding='utf-8') as f:
                 f.write(frontmatter + translated_body)
-                
-            print(f"✅ Saved: {target_file}")
 
-    # Update hash cache for all translated files
+            if _current_file_failed:
+                failed_files.add(filename)
+                print(f"⚠️ Saved with fallback English chunks (will retry next run): {target_file}")
+            else:
+                print(f"✅ Saved: {target_file}")
+
+    # Update hash cache only for files that translated completely without chunk failures
     for filename in pending_files:
-        hashes[filename] = source_hashes[filename]
+        if filename not in failed_files:
+            hashes[filename] = source_hashes[filename]
     save_hashes(hashes)
     print("\n🎉 Translation pass completed and cache updated successfully!")
 
-def translate_with_retry(translator, text, retries=3):
+_current_file_failed = False
+
+def translate_with_retry(translator, text, retries=5):
+    global _current_file_failed
     if not text or not text.strip():
         return text if text is not None else ""
         
@@ -466,13 +476,22 @@ def translate_with_retry(translator, text, retries=3):
             result = translator.translate(text)
             if result is None:
                 raise ValueError("Google API returned None")
-            time.sleep(1.0) 
+            # 2.0s sleep between calls ensures we stay safely below Google's 5 req/sec free limit
+            time.sleep(2.0) 
             return result
         except Exception as e:
-            print(f"   ⚠️ API Error (Attempt {attempt+1}/{retries}). Waiting to retry... ({e})")
-            time.sleep(2 ** (attempt + 1)) 
+            err_msg = str(e)
+            is_rate_limit = "TooManyRequests" in err_msg or "too many requests" in err_msg.lower() or "429" in err_msg
+            
+            # On rate-limiting (429), Google requires a 20-30s cooling window.
+            # Exponential 2s/4s backoff was too fast and kept extending the penalty.
+            wait_time = (20 + attempt * 15) if is_rate_limit else (2 ** (attempt + 1))
+            
+            print(f"   ⚠️ API Error (Attempt {attempt+1}/{retries}). Rate limited: {is_rate_limit}. Waiting {wait_time}s to retry... ({e})")
+            time.sleep(wait_time)
             
     print("   ❌ Translation failed for this chunk. Keeping original text.")
+    _current_file_failed = True
     return text
 
 if __name__ == "__main__":
