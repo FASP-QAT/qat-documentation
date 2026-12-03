@@ -168,6 +168,70 @@ function ResourceColumns() {
   );
 }
 
+function HomeTiles() {
+  const tiles = [
+    {
+      title: 'About',
+      icon: 'fa-solid fa-circle-info',
+      link: '/docs/product/intro',
+      isExternal: false,
+    },
+    {
+      title: 'User Manual',
+      icon: 'fa-solid fa-book-open',
+      link: '/docs/user/overview',
+      isExternal: false,
+    },
+    {
+      title: 'Resources',
+      icon: 'fa-solid fa-folder-open',
+      link: '/resources',
+      isExternal: false,
+    },
+    {
+      title: 'LinkedIn',
+      icon: 'fa-brands fa-linkedin',
+      // Replace with your specific QAT LinkedIn page/group URL
+      link: 'https://www.linkedin.com/',
+      isExternal: true,
+    },
+  ];
+
+  return (
+    <section className={styles.tilesSection}>
+      <div className={styles.tilesGrid}>
+        {tiles.map((tile) =>
+          tile.isExternal ? (
+            <a
+              key={tile.title}
+              href={tile.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.tileCard}
+            >
+              <i className={clsx(tile.icon, styles.tileIcon)} aria-hidden="true" />
+              <Heading as="h3" className={styles.tileTitle}>
+                {tile.title}
+              </Heading>
+            </a>
+          ) : (
+            <Link
+              key={tile.title}
+              to={tile.link}
+              className={styles.tileCard}
+            >
+              <i className={clsx(tile.icon, styles.tileIcon)} aria-hidden="true" />
+              <Heading as="h3" className={styles.tileTitle}>
+                {tile.title}
+              </Heading>
+            </Link>
+          )
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const {siteConfig} = useDocusaurusContext();
   return (
@@ -175,9 +239,9 @@ export default function Home() {
       title={`${siteConfig.title}`}
       description={`${siteConfig.tagline}`}>
       <HomepageHeader />
-      {/* <ResourceColumns /> */}
-      {/* <hr className="section-divider-footer" /> */}
-      <br />
+      <main>
+        <HomeTiles />
+      </main>
     </Layout>
   );
 }
