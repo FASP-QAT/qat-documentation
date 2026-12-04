@@ -1,11 +1,11 @@
 ---
 id: supply-planning-module-reports
 title: "6. Supply Planning Module: Reports"
-sidebar_label: "   6. Supply Plan Reports"
+sidebar_label: "5. Reports"
 sidebar_position: 7
 ---
 
-# Section 6. Supply Planning Module: Reports
+# 5. Reports
 
 QAT reports allow the user to extract and view their supply planning data in graphs, tables, and other visual formats. The user will also be able to navigate, sort, filter, and view the data for specific needs. QAT reports produce visualizations and display data in a way that can support decision making.
 
@@ -193,7 +193,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 
 ## C. Stock Status Reports
 
-### C1. Stock Status Over Time
+### 1. Stock Status Over Time
 **Purpose:** to compare one or more products and their inventory-levels across a period time.
 
 - **Accessible to:** Realm Admins, Program Admins, Report Viewers, and Program Users
@@ -203,7 +203,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Stock Status Over Time Report](/img/media/image208.png)
 *Stock Status Over Time Report*
 
-### C2. Stock Status Matrix
+### 2. Stock Status Matrix
 **Purpose:** to provide a quick snapshot of the months of stock across time in an easy-to-read table format.
 
 - **Accessible to:** Realm Admins, Program Admins, Report Viewers and Program Users
@@ -222,7 +222,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Stock Status Snapshot Report](/img/media/image209.png)
 *Stock Status Snapshot Report*
 
-### C3. Stock Status Snapshot
+### 3. Stock Status Snapshot
 **Purpose:** to give a high-level view of a program’s stock status across planning units at a single point in time (one month).
 
 - **Accessible to:** Realm Admins, Program Admins, Report Viewers, and Program Users
@@ -239,7 +239,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Stock Status Snapshot Report](/img/media/image210.png)
 *Stock Status Snapshot Report*
 
-### C4. Stock Status Snapshot (Global)
+### 4. Stock Status Snapshot (Global)
 **Purpose:** to give a high-level view of a program’s stock status across planning units at a single point in time (one month) for multiple programs.
 
 - **Accessible to:** Realm Admins, Program Admins, Program Users, and Report Viewers
@@ -257,14 +257,14 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 
 ## D. Consumption Reports
 
-### DI. Consumption (Global)
+### 1. Consumption (Global)
 **Purpose:** to visually show the consumption of a planning unit or multiple planning units across countries.
 
 - **Accessible to:** Realm Admins, Program Admins, Program Users, and Report Viewers
 - **Navigation:** Reports ➔ Consumption (Global)
 <ul><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>The various colors stacked in the horizontal bars represent different countries. Users can determine which country by referencing the graph legend.</li><li>The x-axis corresponds to the consumption quantity (in millions) for each country.</li></ul></li></ul>
 
-### D2. Forecast Error (Monthly)
+### 2. Forecast Error (Monthly)
 **Purpose:** to visually show forecast accuracy using the weighted average percent error (WAPE) method, over time, while viewing the forecasted consumption against the actual consumption.
 
 - **Accessible to:** Realm Admins, Program Admins, Report Viewers, and Program Users
@@ -285,7 +285,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Forecast Error (Monthly) Report – displayed by equivalency unit](/img/media/image216.png)
 *Forecast Error (Monthly) Report – displayed by equivalency unit*
 
-### D3. Forecast Error (by Planning Unit)
+### 3. Forecast Error (by Planning Unit)
 **Purpose:** to assess forecast accuracy for selected products during a specific month across countries and programs.
 
 - **Accessible to:** Realm Admins, Program Admins, Report Viewers, and Program Users
@@ -300,7 +300,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 
 ## E. Shipment Reports
 
-### EI. Shipment (Global)
+### 1. Shipment (Global)
 **Purpose:** to aggregate procurement quantities by funding source, procurement agent, and procurement agent type across all countries and programs.
 
 - **Accessible to:** Realm Admins, Program Admins, Program Users, and Report Viewers
@@ -310,7 +310,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Shipment (Global) Report](/img/media/image219.png)
 *Shipment (Global) Report*
 
-### E2. Shipment Overview
+### 2. Shipment Overview
 **Purpose:** to aggregate procurement quantities by funding source or by procurement agent type across all countries and programs.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins/Users, and Report Viewers</li><li><strong>Navigation:</strong> Reports → Shipment Overview</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>Once navigating to the Shipment Overview screen, Users will see dropdowns in which they must fill out to show specific data. Once selecting certain dropdowns or all, users are shown a graph and a pie chart. The graph that appears first in the Shipments Overview Report depicts the aggregated quantity of shipments across countries and cost (in USD) of the shipments per funding source across planning units. The pie chart shows percentages of Funding Source depending on user selections while also being able to hover over to see the total amount (in USD). Users may also choose to group the data by Procurement Agent Type or Funding Source Type. For a tabular view of the data, the user may find details in the bottom table.</li></ul></li></ul>
@@ -318,7 +318,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Shipment Overview Report](/img/media/image220.png)
 *Shipment Overview Report*
 
-### E3. Shipment Details
+### 3. Shipment Details
 **Purpose:** to provide a comprehensive view of all shipments for a program.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Shipment Details</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>The top graphs shows total USD per month by shipment status</li><li>There are two tables below the graph: the first one provides a summary and the second one provides detailed information on shipments.<ul style={{listStyleType: 'square'}}><li>The summary table shows the total number of shipments, and total costs per funding source, for the selected time period.</li><li>The detailed table contains the shipments disaggregated by planning unit, etc.</li></ul></li></ul></li></ul>
@@ -326,7 +326,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Shipment Details Report](/img/media/image221.png)
 *Shipment Details Report*
 
-### E4. Shipment Cost Details
+### 4. Shipment Cost Details
 **Purpose:** to provide a simple view of all shipments for a program and their total costs.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Shipment Cost Details</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>Can be displayed by funding source, procurement agent, or planning unit.</li></ul></li></ul>
@@ -334,7 +334,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Shipment Cost Details Report](/img/media/image222.png)
 *Shipment Cost Details Report*
 
-### E5. Shipment Cost Overview
+### 5. Shipment Cost Overview
 **Purpose:** to provide a general view of the total shipment costs per calendar year for a program and planning unit, by funding source.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Shipment Cost Overview</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>This report can be viewed in PDF or Excel (CSV) format</li><li>This report can be based on either the shipment receive date, or the shipment submitted date</li></ul></li></ul>
@@ -342,7 +342,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Shipment Cost Overview Report](/img/media/image223.png)
 *Shipment Cost Overview Report*
 
-### E6. Budget
+### 6. Budget
 **Purpose:** to show the different budgets assigned to a program(s), the amounts allocated to shipments, the amount overspent (if applicable), and estimated amounts remaining. This program dropdown in this report is multi-select since multiple programs can share the same budget.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Budget</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>The graph shows every predefined Budget in a program and whether it is allocated to shipments (planned or ordered) and the remaining amount.</li><li>The tabular view of the graph also provides information on the funding source for each budget, start and end date, and other detailed information.</li></ul></li></ul>
@@ -352,7 +352,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 
 ## F. Inventory Reports
 
-### F1. Expiries
+### 1. Expiries
 **Purpose:** to provide planners with estimated quantities of planning units expiring in the future based on batch/shelf life
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Expiries</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>This report pulls from data previously entered by including batch information on shipments, inventory, and actual consumption, and shelf life per planning unit. It displays the batch numbers, the receive date of the batch, shelf life of that batch (or planning unit), expiry date, and cost of the expired product.</li><li>The report can include quantities in planned shipments expected to arrive and expiry during the selected timeframe.</li><li>It will calculate (based on shelf life, stock projections, and forecast consumption) how much of a particular batch is expected to expire and when.<ul style={{listStyleType: 'square'}}><li>For the expiry calculation, refer to <a href="./14-annex-2-business-rules.md">Annex 2: Business Rules</a>.</li></ul></li><li>The report will calculate a cost of expired product, based on the quantity expired and the planning unit default price set by the user in the Update Planning Units screen.</li><li>The table is interactive. When the user clicks on the expired quantity, QAT will open a pop up with the batch ledger.</li></ul></li></ul>
@@ -360,7 +360,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Expiries Report](/img/media/image226.png)
 *Expiries Report*
 
-### F2. Cost of Inventory
+### 2. Cost of Inventory
 **Purpose:** for a selected month, provides an estimated cost of inventory based on actual or projected stock on hand and the planning unit catalog price.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Cost of Inventory</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>The report can include quantities in planned shipments expected to arrive during the selected timeframe.</li><li>The stock column could be based on an actual inventory or projected ending balance.</li><li>This report uses the following formula:</li></ul></li></ul>
@@ -372,7 +372,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Cost of Inventory Report](/img/media/image228.png)
 *Cost of Inventory Report*
 
-### F3. Inventory Turns
+### 3. Inventory Turns
 **Purpose:** to show the number of inventory turns per planning unit, program, country, or planning unit category at a particular point in time. Inventory turns are a way to measure the velocity of the supply plans. Inventory turnover is a key performance metric often used to signal supply chain management effectiveness. It is usually a backward looking metric, but because QAT uses forecast data to estimate stock projections into the future, the report can also be used to view estimated inventory turns based on the plans. Generally, higher turns mean a healthier supply chain – products are moving downstream and being replaced by fresh products more frequently. Low turnover implies low consumption, possibly excess inventory – it could point for instance to program targets being too ambitious.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Inventory Turns</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>This report calculates inventory turns at various levels: at the individual planning unit level, at an aggregate level for an entire program (multiple planning units), and at an aggregate level for an entire country (multiple programs), or commodity category.</li><li><strong>Planned Inventory turns:</strong> Are the possible months of stock for each month over 12 months if the inventory rules worked perfectly considering the Planning Unit’s MIN and Reorder Interval.<ul style={{listStyleType: 'square'}}><li>At the planning unit level, the report utilizes the MIN and Reorder Interval from Planning Unit Settings to calculate the “Planned” inventory turns.</li><li>At the program level (multiple planning units) QAT utilizes the mode of all planned inventory turns of all Planning units under a specific program.</li><li>At the country and/or Planning Unit Category level QAT utilizes the mode of all planned inventory turns of all Planning units under a specific country / PU Category.</li></ul></li><li><strong>Actual inventory turns:</strong><ul style={{listStyleType: 'square'}}><li>At the planning unit level, QAT uses the following formula for each planning unit to calculate the actual inventory turns:</li></ul></li></ul></li></ul>
@@ -386,7 +386,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Inventory Turns Report](/img/media/image230.png)
 *Inventory Turns Report*
 
-### F4. Stock Adjustment
+### 4. Stock Adjustment
 **Purpose:** to show a list of all the manually entered stock adjustments in a program. *Note: automatically calculated adjustments will not display on this report.*
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Stock Adjustment</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>Automatically calculated adjustments (as a result of a difference between projected ending balance and an inventory count) do not appear in this report.</li></ul></li></ul>

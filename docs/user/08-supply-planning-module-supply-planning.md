@@ -1,13 +1,15 @@
 ---
 id: supply-planning-module-supply-planning
 title: "5. Supply Planning Module: Supply Planning"
-sidebar_label: "   5. Supply Planning"
+sidebar_label: "4. Supply Planning"
 sidebar_position: 6
 ---
 
-# Section 5. Supply Planning Module: Supply Planning
+# 4. Supply Planning
 
-## A. Supply Planning: An Overview
+## A. Supply Planning
+
+### 1. Overview
 
 <div style={{textAlign: 'center'}}>
 
@@ -106,7 +108,7 @@ The bottom half of the table contains more detail to help the user interpret the
     </li>
   </ol>
   
-## B. Supply Planning: Consumption
+### 2. Consumption
 
 In the supply planning table, only one number will show per month for the whole program in the consumption row. As noted in the legend, <span style={{ color: 'purple', fontStyle: 'italic' }}>forecasted consumption</span> is indicated by purple italic text, while **actual consumption** is indicated by black non-italicized text.
 <div style={{textAlign: 'center'}}>
@@ -141,7 +143,7 @@ On the consumption details pop-up, users can directly access the Consumption dat
 <img src={require('@site/static/img/media/image170.png').default} alt="Consumption Details Dialog" style={{maxWidth: '100%', margin: '15px 0'}} />
 
 
-## C. Supply Planning: Shipments
+### 3. Shipments
 
 By default, shipments are only shown as one row in the supply planning screen – this is the aggregate quantity of all shipments (excluding suggested shipments). To show more details, click on the + icon to the left of the "+ Shipments" row to expand and display the sub-rows. You will see five rows split up by order status (top row for suggested shipments which are automatically calculated).
 
@@ -156,7 +158,7 @@ For all shipment rows, the colors indicate the procurement agent. If a month has
 
 The following sections will cover how to update existing shipments and create new shipments within the supply planning screen. See [**Shipment Data**](./07-supply-planning-module-program-data.md#b3-shipment-data) for more tips on the shipment data fields, which apply across the Shipment Data Entry screen and the supply planning screen.
 
-### C1. Updating an Existing Shipment
+#### Updating an Existing Shipment
 1. Click on the cell representing the month and shipment to be edited. Clicking on the "+Shipments" row will open up a tab with all shipments for that month regardless of status. Clicking on one of the status rows will open up a tab showing only shipments for that month with that status.
 
 ![Planned Shipment Highlight](/img/media/image173.png)
@@ -176,7 +178,7 @@ The following sections will cover how to update existing shipments and create ne
 **Reminder**: Tool tips are provided to help guide where to update specific parameters. These provide clarity into what users need to update.
 
 
-### Updating Shipment Quantity with Recalculate Button
+#### Recalculate Button
 For planned shipments in the future, QAT will suggest a revised shipment quantity as an early warning to avoid going below minimum stock levels. Just like suggested shipments (see [Creating a New Shipment](#c2-creating-a-new-shipment)), QAT will only provide the recalculate button if the shipment falls in a month that is below min followed by at least two months that also below minimum stock level. The quantity recommended by the recalculate button will follow the same logic as the QAT suggested shipments (see **Rules for Suggested Shipments below**).
 
 Below are the steps to use the recalculate button in the Supply Planning screen:
@@ -197,7 +199,7 @@ The revised quantity will now reflect in the supply plan.
 
 
 
-### C2. Creating a New Shipment
+#### Creating a New Shipment
 There are two ways to create new shipments – 1) converting a QAT suggested shipment into a planned shipment or 2) manually adding a shipment.
 
 <div style={{float: 'right', width: '300px', border: '1px solid black', padding: '10px', marginLeft: '15px', marginBottom: '15px', fontSize: '13px', backgroundColor: '#ffffff'}}>
@@ -253,7 +255,7 @@ Where Month N is the month QAT is calculating for, and X = Distribution Lead Tim
 
 4. Click “Submit” to save the changes and return to the main supply planning screen, where changes will be reflected (**Note**: The Submit button will not appear if all required fields are not filled.)
 
-## D. Supply Planning: Inventory/Adjustments
+### 4. Inventory/Adjustments
 
 <div style={{display: 'flex', gap: '20px', alignItems: 'flex-start', flexWrap: 'wrap', margin: '20px 0'}}>
   <div style={{flex: '1 1 450px'}}>
@@ -363,7 +365,7 @@ Where Month N is the month QAT is calculating for, and X = Distribution Lead Tim
 
 
 
-## E. Supply Planning: Project Expired Stock and Batch Information
+### 5. Expiries & Batches
 
 <div style={{display: 'flex', gap: '20px', alignItems: 'flex-start', flexWrap: 'wrap', margin: '20px 0'}}>
   <div style={{flex: '1 1 450px'}}>
@@ -420,7 +422,7 @@ Where Month N is the month QAT is calculating for, and X = Distribution Lead Tim
 
 <p style={{marginTop: '15px'}}><b>Note:</b> unless the user tags a batch to specific actual consumption or adjustment entries (see “Add/Update Batch Details” in <a href="./07-supply-planning-module-program-data.md#b1-consumption-data">Consumption Data</a> and <a href="./07-supply-planning-module-program-data.md#b2-inventory-data">Inventory Data</a>), QAT will default to monthly batch quantities being placed in the “Auto-Allocated” column in the Batch Ledger.</p>
 
-## F. Scenario Planning
+## B. Scenario Planning
 
 QAT provides users with predefined scenarios for supply planning. This functionality will allow users to make changes to- and visualize their data in different ways, without necessarily affecting their current supply plan. Users can apply one or more scenarios to their data to see how those changes affect stock projections. The selected scenario(s) can then be applied to a current supply plan, creating a new version.
 
@@ -452,7 +454,7 @@ To access these scenarios:
 5. If the user wishes to apply the scenario to their supply plan, they can click on the "Submit" button. The new supply plan will get stored in the computer of that user, and the user can upload this to the server as a new version via the Upload functionality.
 6. If the user does not wish to apply the scenario to their current supply plan, they can click on the "Cancel" button or the "Reset" button, and the changes will not take effect.
 
-## G. QAT Problem List
+## C. QAT Problem List
 
 **Purpose:** A Supply Plan Review integrated within QAT that allows for a quality check to easily identify problematic data/issues and correct these before uploading a supply plan to the server as a “Draft” or “Final” version.
 
@@ -464,7 +466,7 @@ To access these scenarios:
 
 **Note:** Only the Problem associated with the programs that have been downloaded by the user in their local machine will appear in the QAT Problem List. For details on how to download specific programs and versions, refer to the [Download Program](./06-managing-programs-and-versions.md#b-downloaddelete) section of the User Manual.
 
-### G1. QAT Problem List Basics
+### 1. Problem Statuses
 Each Problem that is flagged in the QAT Problem List will have a separate line. This will have the associated planning unit, a description of the problem, a suggestion on how to fix the problem, the problem status, user notes, a checkbox for identifying if the problem has been reviewed, the latest reviewer notes (as applicable), the date it was last reviewed and the criticality.
 
 ![Aspects QAT Problem List](/img/media/image199.png)
@@ -486,7 +488,7 @@ QAT Problems can be subdivided into four main categories: Data Quality, Procurem
    Example – *A user has a planning unit that is missing actual consumption data in the last 3 months. QAT will automatically flag this as 'Open'. If the problem has been 'Addressed' when uploaded and approved, the problem will revert back to the 'Open' status for the next submission.*
 5. **Reviewed** - The issue has been reviewed by the supply plan reviewer. This field is only editable by the supply plan reviewer.
 
-### G2. Closing and Addressing Problems
+### 2. Closing and Addressing Problems
 
 1. **Closing a problem via data entry:** to change an ‘Open’ problem to one that is ‘In-compliance,’ the user will need to complete the suggestion provided in the “Suggestion” column for the specific problem. For example, the suggestion may be to “provide actual consumption” for specific months. Thus, the user will need to:
 
@@ -522,7 +524,7 @@ QAT Problems can be subdivided into four main categories: Data Quality, Procurem
      <li>Click "Update." The QAT Problem List will now include the most recent addition of explanatory notes and the status.</li>
    </ol>
 
-### G3. QAT Problem List: Explanation of Problems
+### 3. Explanation of Problems
 
 - **Missing recent actual consumption inputs (within the last 3 months)**
   If a planning unit is missing recent actual consumption data inputs within the last three months, it will be flagged in the QAT Problem List. If the inputs are filled in for any of these last three months, whether it is one month or all three months, the problem will not be flagged by the system.

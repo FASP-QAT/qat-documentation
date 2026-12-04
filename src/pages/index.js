@@ -183,16 +183,15 @@ function HomeTiles() {
       isExternal: false,
     },
     {
-      title: 'Resources',
-      icon: 'fa-solid fa-folder-open',
-      link: '/resources',
-      isExternal: false,
+      title: 'eLearning',
+      icon: 'fa-solid fa-graduation-cap',
+      link: 'https://cloud.scorm.com/sc/InvitationConfirmEmail?publicInvitationId=ea8db62e-7ea9-4ba5-bafc-a81a2f427d70',
+      isExternal: true,
     },
     {
       title: 'LinkedIn',
       icon: 'fa-brands fa-linkedin',
-      // Replace with your specific QAT LinkedIn page/group URL
-      link: 'https://www.linkedin.com/',
+      link: 'https://www.linkedin.com/groups/14494060/',
       isExternal: true,
     },
   ];

@@ -1,28 +1,13 @@
 ---
 id: forecasting-module-program-data
-title: "7. Forecasting Module: Program Data"
-sidebar_label: "7. Forecast Program Data"
-sidebar_position: 10
+title: "2. Program Management"
+sidebar_label: "2. Program Management"
+sidebar_position: 2
 ---
 
-# Section 7. Forecasting Module: Program Data
+# 2. Program Management
 
-## A. Introduction
-
-<div style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
-  <div style={{ flex: 1 }}>
-    A forecast is an estimate/prediction of the quantities of products to be consumed/utilized by clients or consumers over a future period of time. In QAT, the forecast process is generally conducted in a specific order (see Figure to the right).<br/><br/>
-    First, set up a program using Update Program Info or select a previous program using Download or Delete Program. After downloading the program, add information on the forecast period, threshold (%), products, and other program settings in the Update Version Settings and Updating Planning Unit screens. In QAT, users can either create forecasts by designing forecasting trees (tree-based forecast) or by leveraging historical consumption (consumption-based forecast) to reach a final forecast. For each product, choose consumption or tree methodology, or both!<br/><br/>
-    Consumption-based forecasts are most useful in mature, stable programs that have a full supply of products and reliable data. This method can be the most reliable predictor of future consumption if future use is predicted to be very similar to the past. Ideally, 24+ months of monthly actual consumption data is available. If the necessary data for a consumption-based forecast is not available or not helpful in predicting future consumption, conduct a tree-based forecast, which flexibly accommodates all other forecast methods, such as morbidity, services, and demographic methods. Users can specify changes over time in a tree, either by directly specifying the rate of change or extrapolating from past data.<br/><br/>
-    Once the various forecasts have been created, users can navigate to the Forecast Analysis and Outputs section to view and compare forecasts, and select the final forecast.
-  </div>
-  <div style={{ width: '220px', flexShrink: 0, textAlign: 'center' }}>
-    <img src={require('@site/static/img/media/image234.png').default} alt="QAT Forecasting High-level Process Flow" style={{ width: '100%' }} />
-    <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px' }}>Figure 156: QAT Forecasting High-level Process Flow</p>
-  </div>
-</div>
-
-## B. Program Information
+## A. Program Settings
 
 **<u>Purpose:</u>** Enables users to update their basic program information after initial creation.
 
@@ -34,7 +19,7 @@ _Program Admins_ can use the main screen to:
 _Realm Admins_ can use the main screen to:
 *   Update the Technical Area, Organization, Forecast Program Name, Program Display Name, Program Manager, and the Notes field. Realm Admins can also choose to disable or activate a program in this screen.
 
-## C. Version Settings
+## B. Version Settings
 
 <img src={require('@site/static/img/media/image235.png').default} alt="Version Settings Interface" style={{ width: '100%', marginBottom: '15px' }} />
 
@@ -116,7 +101,7 @@ On this screen, users can:
   </div>
 </div>
 
-## D. Planning Units
+## C. Planning Unit Settings
 
 **<u>Purpose:</u>** Enables users to add and update planning units and the associated planning unit settings that will be used in their forecasts and for calculation in the forecast output screens.
 
@@ -174,7 +159,7 @@ On this screen, users can:
 </table>
 <p style={{ textAlign: 'center', fontStyle: 'italic', fontSize: '0.9em', marginTop: '5px' }}>Table 9: Forecasting Module Planning Unit Settings</p>
 
-## E. Equivalency Units
+## D. Equivalency Units
 
 **<u>Purpose:</u>** Enable users manage Equivalency Units. Equivalency Units (EUs) allow users to aggregate data across products that are different, but related. They allow users to group multiple forecasting units for aggregation in the [Reports and Outputs](12-forecasting-module-reports-and-outputs.md).
 

@@ -1,11 +1,11 @@
 ---
 id: forecasting-module-reports-and-outputs
 title: "9. Forecasting Module: Reports and Outputs"
-sidebar_label: "9. Forecast Outputs"
+sidebar_label: "5. Forecast Analysis Output"
 sidebar_position: 12
 ---
 
-# Section 9. Forecasting Module: Reports and Outputs
+# 5. Forecast Analysis Output
 
 ## A. Compare and Select
 
@@ -86,7 +86,7 @@ sidebar_position: 12
 
 * **National View:** Use this view to see your forecast at a national level and evaluate your [procurement surplus or gaps](#c2-national-view).
 
-### C1. Regional View
+### 1. Regional View
 
 1. Utilize the dropdowns at the top of the screen to select the Program and Version
 
@@ -99,7 +99,7 @@ sidebar_position: 12
 <img src={require('@site/static/img/media/image323.png').default} alt="Forecast Summary - Regional View" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 190 Forecast Summary - Regional View</p>
 
-### C2. National View
+### 2. National View
 
 <img src={require('@site/static/img/media/image324.png').default} alt="Forecast Summary - National View" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 191 forecast Summary - National View</p>
@@ -153,3 +153,21 @@ For the example above, assuming a unit cost of 0.10 USD and a freight % of 7%:
 * Product Cost = -385,000 * 0.10 = $38,500
 * Freight Cost = $38,500 * 7% = $2,695
 * Total Cost = $38,500 + $2,695 = $41,195
+
+## D. Version Comparison
+
+**Purpose:** Enable users to view and compare 2 different versions of the same forecast program. In this screen, users will select a forecast program to view and from there select 2 versions of that program to compare. The user can select both local and server versions as well as draft and final versions. If the version has a \* next to it, this indicates that the version is final. Once the user has selected all of the dropdowns, a table will appear comparing the two forecast versions. For each planning unit and region combination, the table will display the selected forecast, forecast quantity, and notes for each of the 2 forecast versions. This screen is only for viewing purposes and no changes can be made to the selected forecasts in this screen.
+
+<div style={{textAlign: 'center'}}>
+
+![Version Comparison Interface](/img/media/image112.png)
+
+_Version Comparison_
+
+</div>
+
+<u>**Using this screen:**</u>
+
+1. First, select from the output filters from the dropdowns. This screen only compares 1 program at a time, but allows the user to compare multiple versions of that program. The user has the ability to compare any combination of final and draft versions as well as local and server versions. If the version has a \* next to it, this indicates that the version is final. The version notes and forecast period will appear greyed out as these are non-editable fields. To update these fields, go to ‘Version Settings’.
+2. Once all dropdowns are selected, a table will appear with data across for both forecast versions that were selected. For each planning unit and region combination, the table will show the selected forecast, total forecast quantity for the forecast period, and any forecast notes for that selected forecast. Each side of the table represents 1 of the 2 forecast versions selected. The top row of the table shows which version the side is showing data for.
+3. This screen can be exported in both PDF and CSV format by clicking the icons in the top right of the page.

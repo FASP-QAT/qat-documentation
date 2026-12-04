@@ -1,15 +1,21 @@
 import React from 'react';
 import FullManualContentBase from './FullManualContentBase';
-import Part01 from '../../docs/user/01-introduction.md';
 import Part02 from '../../docs/user/02-version-history.md';
-import Part03 from '../../docs/user/03-table-of-contents.md';
 import Part04 from '../../docs/user/04-overview.md';
 import Part05 from '../../docs/user/05-getting-started.md';
-import Part06 from '../../docs/user/06-managing-programs-and-versions.md';
+import PartSupport from '../../docs/user/support.md';
+import PartImport from '../../docs/user/versions-import.md';
+import PartExport from '../../docs/user/versions-export.md';
+import PartDownload from '../../docs/user/versions-download-delete.md';
+import PartUpload from '../../docs/user/versions-upload.md';
+import PartSpDash from '../../docs/user/sp-dashboard.md';
 import Part07 from '../../docs/user/07-supply-planning-module-program-data.md';
+import PartSpData from '../../docs/user/sp-data.md';
 import Part08 from '../../docs/user/08-supply-planning-module-supply-planning.md';
 import Part09 from '../../docs/user/09-supply-planning-module-reports.md';
+import PartFcDash from '../../docs/user/fc-dashboard.md';
 import Part10 from '../../docs/user/10-forecasting-module-program-data.md';
+import PartFcCons from '../../docs/user/fc-consumption.md';
 import Part11 from '../../docs/user/11-forecasting-module-forecasting.md';
 import Part12 from '../../docs/user/12-forecasting-module-reports-and-outputs.md';
 import Part13 from '../../docs/user/13-annex-1-application-realm-administrator-manual.md';
@@ -20,8 +26,11 @@ import Part17 from '../../docs/user/17-annex-5-pipeline-program-import.md';
 import Part18 from '../../docs/user/18-acronyms.md';
 
 const parts = [
-  Part18, Part04, Part05, Part06, Part01, Part07, Part08, Part09,
-  Part03, Part10, Part11, Part12, Part13, Part14, Part15, Part16, Part17, Part02
+  Part18, Part04, Part05, PartSupport,
+  PartImport, PartExport, PartDownload, PartUpload,
+  PartSpDash, Part07, PartSpData, Part08, Part09,
+  PartFcDash, Part10, PartFcCons, Part11, Part12,
+  Part13, Part14, Part15, Part16, Part17, Part02
 ];
 
 export default function FullManualContentEn() {
