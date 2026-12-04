@@ -4,9 +4,85 @@ import re
 import time
 import json
 import hashlib
+import urllib.request
+import urllib.parse
+import urllib.error
 from deep_translator import GoogleTranslator
 
 HASH_FILE = os.path.join('docs', '.translation_hashes.json')
+_argos_index_updated = False
+_argos_installed_langs = set()
+_google_rate_limited_globally = False
+
+class HybridTranslator:
+    """
+    Fast translator using Google GTX JSON endpoint with automatic circuit-breaker
+    fallback to offline argostranslate if the runner IP is rate-limited (HTTP 429).
+    """
+    def __init__(self, source='en', target='fr'):
+        self.source = source
+        self.target = target
+        self.deep_fallback = GoogleTranslator(source=source, target=target)
+
+    def _translate_gtx(self, text):
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl={self.source}&tl={self.target}&dt=t"
+        data = urllib.parse.urlencode({"q": text}).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=data,
+            headers={
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            }
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        if not payload or not isinstance(payload, list) or not payload[0]:
+            raise ValueError("Empty response from GTX API")
+        return "".join(seg[0] for seg in payload[0] if seg and seg[0])
+
+    def _ensure_argos_model(self):
+        global _argos_index_updated
+        import argostranslate.package
+        if (self.source, self.target) in _argos_installed_langs:
+            return
+        if not _argos_index_updated:
+            print("📦 Updating offline Argos Translate package index...")
+            argostranslate.package.update_package_index()
+            _argos_index_updated = True
+        installed = argostranslate.package.get_installed_packages()
+        if any(p.from_code == self.source and p.to_code == self.target for p in installed):
+            _argos_installed_langs.add((self.source, self.target))
+            return
+        available = argostranslate.package.get_available_packages()
+        pkg = next((p for p in available if p.from_code == self.source and p.to_code == self.target), None)
+        if not pkg:
+            raise RuntimeError(f"No offline Argos package found for {self.source}->{self.target}")
+        print(f"⬇️ Downloading offline model {self.source}->{self.target}...")
+        argostranslate.package.install_from_path(pkg.download())
+        _argos_installed_langs.add((self.source, self.target))
+
+    def translate_offline(self, text):
+        import argostranslate.translate
+        self._ensure_argos_model()
+        # Split around placeholders and batch markers so they are never altered by the NMT model
+        token_re = re.compile(r'(\[\{\s*ZXC[A-Z0-9]+ZXC\s*\}\]|\[\[\[\d+\]\]\])')
+        parts = token_re.split(text)
+        out = []
+        for part in parts:
+            if not part or token_re.fullmatch(part) or not part.strip():
+                out.append(part)
+            else:
+                leading_ws = part[:len(part) - len(part.lstrip())]
+                trailing_ws = part[len(part.rstrip()):]
+                translated_core = argostranslate.translate.translate(part.strip(), self.source, self.target)
+                out.append(f"{leading_ws}{translated_core}{trailing_ws}")
+        return "".join(out)
+
+    def translate(self, text):
+        global _google_rate_limited_globally
+        if _google_rate_limited_globally:
+            return self.translate_offline(text)
+        return self._translate_gtx(text)
 
 def load_hashes():
     if os.path.exists(HASH_FILE):
@@ -27,6 +103,36 @@ def save_hashes(hashes):
 def compute_file_hash(filepath):
     with open(filepath, 'rb') as f:
         return hashlib.md5(f.read()).hexdigest()
+
+def find_balanced_blocks(text, tag_names):
+    """Find top-level balanced HTML blocks (supporting arbitrary nesting)."""
+    blocks = []
+    pos = 0
+    open_re = re.compile(r'^\s*<(' + '|'.join(tag_names) + r')\b[^>]*>', re.MULTILINE | re.IGNORECASE)
+    while pos < len(text):
+        m = open_re.search(text, pos)
+        if not m:
+            break
+        tag = m.group(1).lower()
+        start = m.start()
+        depth = 1
+        scan_pos = m.end()
+        tag_re = re.compile(rf'<(/?){tag}\b[^>]*>', re.IGNORECASE)
+        for tm in tag_re.finditer(text, scan_pos):
+            if tm.group(1) == '/':
+                depth -= 1
+                if depth == 0:
+                    end = tm.end()
+                    while end < len(text) and text[end] in ' \t':
+                        end += 1
+                    blocks.append(text[start:end])
+                    pos = end
+                    break
+            else:
+                depth += 1
+        else:
+            pos = m.end()
+    return blocks
 
 def batch_translate_texts(translator, texts, max_batch_chars=3000):
     """
@@ -149,7 +255,7 @@ def translate_markdown():
         target_dir = os.path.join('i18n', lang_code, 'docusaurus-plugin-content-docs', 'current', 'user')
         os.makedirs(target_dir, exist_ok=True)
         
-        translator = GoogleTranslator(source='en', target=lang_code)
+        translator = HybridTranslator(source='en', target=lang_code)
         
         for filename in pending_files:
             global _current_file_failed
@@ -221,51 +327,47 @@ def translate_markdown():
                 translated_tables.append(t_trans)
                 body = body.replace(tbl, f'[{{ZXCTBL{tbl_idx}ZXC}}]')
 
-            # 2c. Translate & Protect HTML Lists (Document-wide fast batch translation)
-            html_list_blocks = []
-            for tag_name in ['ol', 'ul']:
-                pattern = re.compile(
-                    rf'^\s*<{tag_name}\b[^>]*>[\s\S]*?</{tag_name}>\s*$',
-                    re.MULTILINE | re.IGNORECASE
-                )
-                for match in pattern.finditer(body):
-                    html_list_blocks.append(match.group())
-            html_list_blocks = sorted(set(html_list_blocks), key=len, reverse=True)
+            # 2c. Translate & Protect HTML Lists (Supports arbitrary nesting, document-wide batching)
+            html_list_blocks = sorted(set(find_balanced_blocks(body, ['ol', 'ul'])), key=len, reverse=True)
 
-            all_lis = []
+            struct_split_re = re.compile(
+                r'(<(?:ol|ul|li)\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>|</(?:ol|ul|li)\s*>)',
+                re.IGNORECASE
+            )
+            list_parts = []
+            all_list_segments = []
             for list_idx, lst in enumerate(html_list_blocks):
-                li_pattern = re.compile(r'(<li\b[^>]*>)([\s\S]*?)(</li>)', re.IGNORECASE)
-                for m in li_pattern.finditer(lst):
-                    li_content = m.group(2)
-                    itags = list(set(re.findall(r'<[a-zA-Z\/](?:[^>"\']|"[^"]*"|\'[^\']*\')*>', li_content)))
-                    temp = li_content
+                parts = struct_split_re.split(lst)
+                list_parts.append(parts)
+                for part_idx, part in enumerate(parts):
+                    if not part or struct_split_re.fullmatch(part) or not part.strip():
+                        continue
+                    itags = list(set(re.findall(r'<[a-zA-Z\/](?:[^>"\']|"[^"]*"|\'[^\']*\')*>', part)))
+                    temp = part
                     for idx, it in enumerate(itags):
                         temp = temp.replace(it, f'[{{ZXCLISTAG{idx}ZXC}}]')
-                    all_lis.append({
+                    all_list_segments.append({
                         'list_idx': list_idx,
-                        'match': m,
+                        'part_idx': part_idx,
                         'protected_text': temp,
-                        'itags': itags
+                        'itags': itags,
+                        'leading_ws': part[:len(part) - len(part.lstrip())],
+                        'trailing_ws': part[len(part.rstrip()):],
                     })
 
-            if all_lis:
-                all_li_texts = [li['protected_text'] for li in all_lis]
-                translated_all_lis = batch_translate_texts(translator, all_li_texts)
-                for li_info, trans in zip(all_lis, translated_all_lis):
-                    for idx, it in enumerate(li_info['itags']):
+            if all_list_segments:
+                all_seg_texts = [seg['protected_text'] for seg in all_list_segments]
+                translated_segs = batch_translate_texts(translator, all_seg_texts)
+                for seg, trans in zip(all_list_segments, translated_segs):
+                    for idx, it in enumerate(seg['itags']):
                         fixed = re.sub(r'</?br\b[^>]*>', '<br />', it, flags=re.IGNORECASE)
                         pat = re.compile(rf'\[{{\s*Z\s*X\s*C\s*L\s*I\s*S\s*T\s*A\s*G\s*{idx}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
                         trans = pat.sub(lambda m, t=fixed: t, trans)
-                    li_info['translated_text'] = trans
+                    list_parts[seg['list_idx']][seg['part_idx']] = f"{seg['leading_ws']}{trans}{seg['trailing_ws']}"
 
             translated_lists = []
             for list_idx, lst in enumerate(html_list_blocks):
-                lst_lis = [li for li in all_lis if li['list_idx'] == list_idx]
-                l_trans = lst
-                for li_info in reversed(lst_lis):
-                    start, end = li_info['match'].span()
-                    repl = f"{li_info['match'].group(1)}{li_info['translated_text']}{li_info['match'].group(3)}"
-                    l_trans = l_trans[:start] + repl + l_trans[end:]
+                l_trans = "".join(list_parts[list_idx])
                 translated_lists.append(l_trans)
                 body = body.replace(lst, f'[{{ZXCLIST{list_idx}ZXC}}]')
 
@@ -463,33 +565,66 @@ def translate_markdown():
 
 _current_file_failed = False
 
-def translate_with_retry(translator, text, retries=5):
-    global _current_file_failed
+def translate_with_retry(translator, text, retries=3):
+    global _current_file_failed, _google_rate_limited_globally
     if not text or not text.strip():
         return text if text is not None else ""
         
     if re.fullmatch(r'(\s*\[\{ZXC[A-Z]+[0-9]+ZXC\}\]\s*)+', text.strip()):
         return text
-        
+
+    # Fast path if circuit breaker already tripped to offline mode
+    if _google_rate_limited_globally and hasattr(translator, 'translate_offline'):
+        try:
+            return translator.translate_offline(text)
+        except Exception as e:
+            print(f"   ❌ Offline translation error: {e}")
+            _current_file_failed = True
+            return text
+
+    consecutive_429 = 0
     for attempt in range(retries):
         try:
             result = translator.translate(text)
             if result is None:
-                raise ValueError("Google API returned None")
-            # 2.0s sleep between calls ensures we stay safely below Google's 5 req/sec free limit
-            time.sleep(2.0) 
+                raise ValueError("Translator returned None")
+            time.sleep(0.5)
             return result
         except Exception as e:
             err_msg = str(e)
-            is_rate_limit = "TooManyRequests" in err_msg or "too many requests" in err_msg.lower() or "429" in err_msg
-            
-            # On rate-limiting (429), Google requires a 20-30s cooling window.
-            # Exponential 2s/4s backoff was too fast and kept extending the penalty.
-            wait_time = (20 + attempt * 15) if is_rate_limit else (2 ** (attempt + 1))
-            
-            print(f"   ⚠️ API Error (Attempt {attempt+1}/{retries}). Rate limited: {is_rate_limit}. Waiting {wait_time}s to retry... ({e})")
+            is_rate_limit = (
+                (isinstance(e, urllib.error.HTTPError) and e.code == 429)
+                or "TooManyRequests" in err_msg
+                or "too many requests" in err_msg.lower()
+                or "429" in err_msg
+            )
+            if is_rate_limit:
+                consecutive_429 += 1
+                if consecutive_429 >= 2 and hasattr(translator, 'translate_offline'):
+                    print("   ⚡ Google rate limit detected (429). Switching to offline Argos Translate for the rest of this run...")
+                    _google_rate_limited_globally = True
+                    try:
+                        return translator.translate_offline(text)
+                    except Exception as offline_err:
+                        print(f"   ❌ Offline fallback failed ({offline_err}). Keeping original text.")
+                        _current_file_failed = True
+                        return text
+                wait_time = 3
+            else:
+                wait_time = 2 ** (attempt + 1)
+
+            print(f"   ⚠️ API Error (Attempt {attempt+1}/{retries}). Rate limited: {is_rate_limit}. Waiting {wait_time}s... ({e})")
             time.sleep(wait_time)
-            
+
+    # Final attempt with offline fallback if available
+    if hasattr(translator, 'translate_offline'):
+        try:
+            print("   ⚡ Switching chunk to offline Argos Translate...")
+            _google_rate_limited_globally = True
+            return translator.translate_offline(text)
+        except Exception as offline_err:
+            print(f"   ❌ Offline fallback failed ({offline_err}).")
+
     print("   ❌ Translation failed for this chunk. Keeping original text.")
     _current_file_failed = True
     return text

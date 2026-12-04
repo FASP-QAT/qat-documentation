@@ -39,9 +39,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Setup deep-translator for translating the documentation
+      # Setup translators (deep-translator + argostranslate offline fallback)
       - name: Setup Deep-Translator
-        run: python3 -m pip install deep-translator
+        run: python3 -m pip install deep-translator argostranslate
         
       # Run the python script to build the User manual in other languages
       - name: Translate
