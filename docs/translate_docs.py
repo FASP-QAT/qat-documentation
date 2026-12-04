@@ -295,6 +295,8 @@ def translate_markdown():
                 cell_pattern = re.compile(r'(<t[dh]\b[^>]*>)([\s\S]*?)(</t[dh]>)', re.IGNORECASE)
                 for m in cell_pattern.finditer(tbl):
                     cell_content = m.group(2)
+                    # Convert markdown **bold** inside HTML cells to <strong> so translator cannot break ** delimiters
+                    cell_content = re.sub(r'\*\*([^*\n]+?)\*\*', r'<strong>\1</strong>', cell_content)
                     itags = list(set(re.findall(r'<[a-zA-Z\/](?:[^>"\']|"[^"]*"|\'[^\']*\')*>', cell_content)))
                     temp = cell_content
                     for idx, it in enumerate(itags):
@@ -310,6 +312,8 @@ def translate_markdown():
                 all_cell_texts = [c['protected_text'] for c in all_cells]
                 translated_all_cells = batch_translate_texts(translator, all_cell_texts)
                 for cell_info, trans in zip(all_cells, translated_all_cells):
+                    # Strip any hallucinated HTML angle brackets before restoring real tags
+                    trans = re.sub(r'[<>]', '', trans)
                     for idx, it in enumerate(cell_info['itags']):
                         fixed = re.sub(r'</?br\b[^>]*>', '<br />', it, flags=re.IGNORECASE)
                         pat = re.compile(rf'\[{{\s*Z\s*X\s*C\s*T\s*B\s*L\s*T\s*A\s*G\s*{idx}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
@@ -342,8 +346,10 @@ def translate_markdown():
                 for part_idx, part in enumerate(parts):
                     if not part or struct_split_re.fullmatch(part) or not part.strip():
                         continue
-                    itags = list(set(re.findall(r'<[a-zA-Z\/](?:[^>"\']|"[^"]*"|\'[^\']*\')*>', part)))
-                    temp = part
+                    # Convert markdown **bold** inside HTML lists to <strong> so translator cannot break ** delimiters
+                    safe_part = re.sub(r'\*\*([^*\n]+?)\*\*', r'<strong>\1</strong>', part)
+                    itags = list(set(re.findall(r'<[a-zA-Z\/](?:[^>"\']|"[^"]*"|\'[^\']*\')*>', safe_part)))
+                    temp = safe_part
                     for idx, it in enumerate(itags):
                         temp = temp.replace(it, f'[{{ZXCLISTAG{idx}ZXC}}]')
                     all_list_segments.append({
@@ -359,6 +365,8 @@ def translate_markdown():
                 all_seg_texts = [seg['protected_text'] for seg in all_list_segments]
                 translated_segs = batch_translate_texts(translator, all_seg_texts)
                 for seg, trans in zip(all_list_segments, translated_segs):
+                    # Strip any hallucinated HTML angle brackets before restoring real tags
+                    trans = re.sub(r'[<>]', '', trans)
                     for idx, it in enumerate(seg['itags']):
                         fixed = re.sub(r'</?br\b[^>]*>', '<br />', it, flags=re.IGNORECASE)
                         pat = re.compile(rf'\[{{\s*Z\s*X\s*C\s*L\s*I\s*S\s*T\s*A\s*G\s*{idx}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
