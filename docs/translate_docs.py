@@ -305,7 +305,9 @@ def translate_markdown():
                         'tbl_idx': tbl_idx,
                         'match': m,
                         'protected_text': temp,
-                        'itags': itags
+                        'itags': itags,
+                        'leading_ws': cell_content[:len(cell_content) - len(cell_content.lstrip())],
+                        'trailing_ws': cell_content[len(cell_content.rstrip()):],
                     })
 
             if all_cells:
@@ -314,11 +316,14 @@ def translate_markdown():
                 for cell_info, trans in zip(all_cells, translated_all_cells):
                     # Strip any hallucinated HTML angle brackets before restoring real tags
                     trans = re.sub(r'[<>]', '', trans)
+                    # Collapse blank lines inside table cells so MDX does not split JSX paragraphs
+                    trans = re.sub(r'\n\s*\n+', '\n', trans)
                     for idx, it in enumerate(cell_info['itags']):
                         fixed = re.sub(r'</?br\b[^>]*>', '<br />', it, flags=re.IGNORECASE)
                         pat = re.compile(rf'\[{{\s*Z\s*X\s*C\s*T\s*B\s*L\s*T\s*A\s*G\s*{idx}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
                         trans = pat.sub(lambda m, t=fixed: t, trans)
-                    cell_info['translated_text'] = trans
+                    trans = re.sub(r'\n\s*\n+', '\n', trans)
+                    cell_info['translated_text'] = f"{cell_info['leading_ws']}{trans}{cell_info['trailing_ws']}"
 
             translated_tables = []
             for tbl_idx, tbl in enumerate(html_table_blocks):
@@ -367,10 +372,13 @@ def translate_markdown():
                 for seg, trans in zip(all_list_segments, translated_segs):
                     # Strip any hallucinated HTML angle brackets before restoring real tags
                     trans = re.sub(r'[<>]', '', trans)
+                    # Collapse blank lines inside list items so MDX does not split JSX paragraphs
+                    trans = re.sub(r'\n\s*\n+', '\n', trans)
                     for idx, it in enumerate(seg['itags']):
                         fixed = re.sub(r'</?br\b[^>]*>', '<br />', it, flags=re.IGNORECASE)
                         pat = re.compile(rf'\[{{\s*Z\s*X\s*C\s*L\s*I\s*S\s*T\s*A\s*G\s*{idx}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
                         trans = pat.sub(lambda m, t=fixed: t, trans)
+                    trans = re.sub(r'\n\s*\n+', '\n', trans)
                     list_parts[seg['list_idx']][seg['part_idx']] = f"{seg['leading_ws']}{trans}{seg['trailing_ws']}"
 
             translated_lists = []
@@ -388,6 +396,11 @@ def translate_markdown():
             inline_code = list(set(re.findall(r'`[^`]+`', body)))
             for i, ic in enumerate(inline_code):
                 body = body.replace(ic, f'[{{ZXCINLINE{i}ZXC}}]')
+
+            # 4a. Protect Docusaurus heading IDs ({#custom-id})
+            heading_ids = list(set(re.findall(r'\{#[a-zA-Z0-9_-]+\}', body)))
+            for i, hid in enumerate(heading_ids):
+                body = body.replace(hid, f'[{{ZXCHID{i}ZXC}}]')
 
             # 5. Protect Image links (![alt](url))
             images = list(set(re.findall(r'!\[.*?\]\(.*?\)', body)))
@@ -496,6 +509,11 @@ def translate_markdown():
             for i, ic in enumerate(inline_code):
                 pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*I\s*N\s*L\s*I\s*N\s*E\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
                 translated_body = pattern.sub(lambda m, t=ic: t, translated_body)
+
+            # Restore Docusaurus heading IDs
+            for i, hid in enumerate(heading_ids):
+                pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*H\s*I\s*D\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
+                translated_body = pattern.sub(lambda m, t=hid: t, translated_body)
                 
             # Restore Code Blocks
             for i, cb in enumerate(code_blocks):
