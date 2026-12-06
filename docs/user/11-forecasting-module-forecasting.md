@@ -1053,7 +1053,9 @@ User can add tree templates in two different locations: ‘Manage Tree’ screen
   <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 184: Adding PUs from a Branch Template to a Program</p>
   </div>
 
-### 3. Usage Templates {#c-usage-templates}
+<a id="c-usage-templates"></a>
+
+### 3. Usage Templates
 
 **Purpose:** Usage templates allow the user to fill in the details for a forecasting unit node all at once. Usage templates can be global or program specific. Note that program-specific templates are managed by forecast program admins. User must be online to manage templates, but can be offline to use them.
 

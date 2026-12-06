@@ -554,6 +554,8 @@ def translate_markdown():
                 translated_body = pattern.sub(lambda m, t=sep: t, translated_body)
 
             # --- POST-PROCESSING FIXES FOR MDX ---
+            translated_body = re.sub(r'^(#{1,6})([^\s#])', r'\1 \2', translated_body, flags=re.MULTILINE)
+            translated_body = re.sub(r'([^\s])(\{#[a-zA-Z0-9_-]+\})', r'\1 \2', translated_body)
             translated_body = re.sub(r'</li>\s*</li>\s*</ol>', '</li></ol></li>', translated_body)
             translated_body = re.sub(r'</ol>\s*</li>\s*</li>', '</li></ol></li>', translated_body)
             translated_body = re.sub(r'\n\n([^<]*</li>)', r' \1', translated_body)
