@@ -48,8 +48,8 @@ const sidebars = {
       collapsible: true,
       collapsed: true,
       items: [
-        { type: 'doc', id: 'user/sp-dashboard', label: '1. Dashboard' },
-        { type: 'doc', id: 'user/supply-planning-module-program-data', label: '2. Program Management' },
+        { type: 'doc', id: 'user/sp-dashboard', label: '1. Dashboard', key: 'sp-dashboard' },
+        { type: 'doc', id: 'user/supply-planning-module-program-data', label: '2. Program Management', key: 'sp-program-management' },
         { type: 'doc', id: 'user/sp-data', label: '3. Supply Plan Data' },
         { type: 'doc', id: 'user/supply-planning-module-supply-planning', label: '4. Supply Planning' },
         { type: 'doc', id: 'user/supply-planning-module-reports', label: '5. Reports' },
@@ -61,8 +61,8 @@ const sidebars = {
       collapsible: true,
       collapsed: true,
       items: [
-        { type: 'doc', id: 'user/fc-dashboard', label: '1. Dashboard' },
-        { type: 'doc', id: 'user/forecasting-module-program-data', label: '2. Program Management' },
+        { type: 'doc', id: 'user/fc-dashboard', label: '1. Dashboard', key: 'fc-dashboard' },
+        { type: 'doc', id: 'user/forecasting-module-program-data', label: '2. Program Management', key: 'fc-program-management' },
         { type: 'doc', id: 'user/fc-consumption', label: '3. Consumption-Based Forecast' },
         { type: 'doc', id: 'user/forecasting-module-forecasting', label: '4. Tree Forecasts' },
         { type: 'doc', id: 'user/forecasting-module-reports-and-outputs', label: '5. Forecast Analysis Output' },
