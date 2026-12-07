@@ -91,7 +91,7 @@ _QAT PWA Icons_
 
 _Install PWA Alternate Method_
 
-### 2. Existing Users
+**Existing Users**
 
 **Login**
 1. To log in, type the URL https://www.quantificationanalytics.org/ in the browser bar and press enter, or open the PWA from your desktop.
@@ -188,7 +188,7 @@ The below table details some of the key functionalities that can be done in QAT 
 
 *\*Note: Even when online, functions in the "offline" column require that that a program is downloaded- see Section 3 for more information*
 
-### 4. QAT Release Updates
+**QAT Release Updates**
 
 To maintain the QAT application, regular version releases are pushed automatically to the QAT application and all realm users. These version releases could occur due to the following:
 - Regularly scheduled maintenance for bug fixes and application optimization
@@ -303,7 +303,7 @@ The following buttons are frequently found on the different QAT screens:
 | ![Show Guidance](/img/media/image72.png) | Provides high-level guidance on how to best use the current page. |
 | ![PDF, CSV, Word](/img/media/image73.png) | Exports report PDF, CSV or Word (options depend on the screen). |
 
-## F. Changing Language
+**Changing Language**
 To ensure that QAT is adaptable to users around the world, the application displays text in four different languages: English, French, Portuguese, and Spanish. Users are encouraged to submit tickets if they would like to see a particular label translation improved. (*Note: Translations for application labels can be edited only by **application admins**. Instructions on how to do so can be found in the [translation section](13-annex-1-application-realm-administrator-manual.md#a-database-translation).*)
 
 There are two ways to change the language displayed for the user:

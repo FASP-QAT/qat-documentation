@@ -293,7 +293,7 @@ Quantimed is a software designed to facilitate the process of determining the qu
 </div>
 
 
-### Supply Plan Data Excel Import Templates
+**Supply Plan Data Excel Import Templates**
 
 <div style={{ border: '2px solid black', padding: '15px', float: 'right', width: '35%', marginLeft: '15px', marginBottom: '15px', backgroundColor: '#fcfcfc' }}>
 

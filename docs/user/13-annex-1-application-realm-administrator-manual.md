@@ -7,7 +7,7 @@ sidebar_position: 13
 
 # Annex I: Application & Realm Administrator Manual
 
-### Overview
+**Overview**
 
 While the focus of the user manual is to guide program administrators and users on how to supply plan in QAT, the objective of this annex is to provide guidance on functionalities available to application and realm administrators only. Application masters are mainly available to the App Administrator (with a few exceptions), while Realm Level Masters are available to both App and Realm Administrators.
 
@@ -25,7 +25,7 @@ In the screenshot below, the role assigned is **"Realm Level Admin"**.
 <img src={require('@site/static/img/media/image327.png').default} alt="Realm Level Admin Dashboard" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 193: Realm Level Admin Dashboard</p>
 
-### App and Realm Admin Tiles:
+**App and Realm Admin Tiles:**
 
 | Which Admins? | Screenshot | Explanation |
 | :--- | :---: | :--- |
@@ -41,7 +41,7 @@ In the screenshot below, the role assigned is **"Realm Level Admin"**.
 
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Table 11: App and Realm Admin Tiles</p>
 
-### Managing Master Data
+**Managing Master Data**
 
 **Application Masters** is the top-most data hierarchy level in QAT. Application master data applies to all the Realms and Programs within QAT. Most of it is only accessible to Application Admins, though a few of the Application functions are available to Realm Admins such as adding and updating users and assigning roles to users. Application Admins can select the specific application-wide master data they want to add or update.
 

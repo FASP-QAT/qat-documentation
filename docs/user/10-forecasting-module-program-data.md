@@ -235,7 +235,7 @@ For example, a user is forecasting medicines to treat QATitis, a condition where
 4.  Users can also edit program-specific EUs on the main screen as well.
 5.  User must click “Submit” when they have finished editing and Master Data Sync, in order to see the EU available from the dropdowns in the Reports and Outputs screens.
 
-### Where are equivalency units used?
+**Where are equivalency units used?**
 
 *   In the [Compare and Select](12-forecasting-module-reports-and-outputs.md#9a-compare-and-select) screen, the user can display their forecasts in EUs. Using the example above, a user that forecasts 10,000 bars of dark chocolate per month, could elect to display their forecast in the EU of “Treatments for QATitis” and display their forecast as 5,000 “Treatments for QATitis” per month instead.
 *   In the [Monthly Forecast](12-forecasting-module-reports-and-outputs.md#9b-monthly-forecast) screen, the user can display their selected forecasts by individual planning units, or aggregate across planning units if they are connected by EUs. For example, if a user forecasted 10,000 bars of dark chocolate, and 10,000 bars of white chocolate and 14,000 tablets of FASPicillin per month, QAT would display 7,000 “Treatments for QATitis”.

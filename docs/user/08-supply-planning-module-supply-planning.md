@@ -158,7 +158,7 @@ For all shipment rows, the colors indicate the procurement agent. If a month has
 
 The following sections will cover how to update existing shipments and create new shipments within the supply planning screen. See [**Shipment Data**](./07-supply-planning-module-program-data.md#b3-shipment-data) for more tips on the shipment data fields, which apply across the Shipment Data Entry screen and the supply planning screen.
 
-#### Updating an Existing Shipment
+**Updating an Existing Shipment**
 1. Click on the cell representing the month and shipment to be edited. Clicking on the "+Shipments" row will open up a tab with all shipments for that month regardless of status. Clicking on one of the status rows will open up a tab showing only shipments for that month with that status.
 
 ![Planned Shipment Highlight](/img/media/image173.png)
@@ -199,7 +199,7 @@ The revised quantity will now reflect in the supply plan.
 
 
 
-#### Creating a New Shipment
+**Creating a New Shipment**
 There are two ways to create new shipments – 1) converting a QAT suggested shipment into a planned shipment or 2) manually adding a shipment.
 
 <div style={{float: 'right', width: '300px', border: '1px solid black', padding: '10px', marginLeft: '15px', marginBottom: '15px', fontSize: '13px', backgroundColor: '#ffffff'}}>

@@ -453,7 +453,7 @@ Click on **“Show Monthly Data”** to show a table & graph with the node value
   </li>
 </ul>
 
-### <img src={require('@site/static/img/media/image287.png').default} alt="calculator" style={{ width: '16px', verticalAlign: 'middle', marginRight: '8px' }} /> Modeling Calculator:
+**<img src={require('@site/static/img/media/image287.png').default} alt="calculator" style={{ width: '16px', verticalAlign: 'middle', marginRight: '8px' }} /> Modeling Calculator:**
 
 Click on the modeling calculator <img src={require('@site/static/img/media/image287.png').default} alt="calculator" style={{ width: '16px', verticalAlign: 'middle' }} /> if you need assistance to calculate the monthly rate of change. The modeling calculator **Ending Value/Change** is available for all nodes except **Aggregation Nodes**, and the modeling calculator **Annual Target** is only available for **Number Nodes**. Begin by select a **Modeling Type** (Linear #, Linear %, or Exponential %), and then a **Target Type** (Ending Value/Change or Annual Target):
 

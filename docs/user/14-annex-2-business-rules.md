@@ -261,7 +261,7 @@ This document outlines the key formulas and business rules that underpin the Qua
 
 ### 2. QAT Problem List
 
-#### Data Quality
+**Data Quality**
 
 1. **Missing recent actual consumption inputs (within the last &lt;%X %&gt; months):**
    a. **Suggestion:** *Please provide Actual consumption in &lt;%REGION %&gt; region for the month of &lt;%DT %&gt;.*
@@ -277,7 +277,7 @@ This document outlines the key formulas and business rules that underpin the Qua
      i. QPL will check actual consumption inputs for the current month (consider as t) and for the month which will be current month minus two months (consider as t-2) i.e. t and t-2 if both the months have actual consumption and current month minus one month (consider as t-1) i.e. t-1 don't have actual consumption. Then in this case the problem is flagged.
      ii. QPL will check actual consumption inputs for the current month minus one month (consider as t-1) and for the month which will be current month minus three months (consider as t-3) i.e. t-1 and t-3 if both the months have actual consumption and current month minus two month (consider as t-2) i.e. t-2 don't have actual consumption. Then in this case the problem is flagged.
 
-#### Procurement Schedule
+**Procurement Schedule**
 
 1. **Shipments have receive dates more than &lt;%X%&gt; days in the past:**
    a. **Suggestion:** *Please check to make sure shipment &lt;%SHIPMENT_ID %&gt; was received, and update either the receive date or the shipment status.*
@@ -287,7 +287,7 @@ This document outlines the key formulas and business rules that underpin the Qua
    a. **Suggestion:** *Based on lead times, shipment &lt;%SHIPMENT_ID%&gt; should have been submitted by now. Please double-check to ensure that the status or receive date is accurate.*
    b. **Logic:** QPL will check the submitted date for all the shipments and if the submitted date is past and has also crossed the buffer time period then the problem is flagged. For example, the buffer time for this problem is 3 days. Hence if the submitted date of the shipment plus the buffer days have already passed, then the problem is flagged for each shipment.
 
-#### Supply Planning
+**Supply Planning**
 
 1. **No Forecasted consumption &lt;%X %&gt; months into the future:**
    a. **Suggestion:** *Please provide Forecasted consumption in &lt;%REGION %&gt; region for the month of &lt;%DT %&gt;.*
@@ -313,7 +313,7 @@ This document outlines the key formulas and business rules that underpin the Qua
    a. **Suggestion:** *Consider planning & ordering, expediting, or increasing shipment quantity. Communicate the potential stockout(s) with relevant stakeholders.*
    b. **Logic:** QPL will check to see if each planning unit is stocked out (zero MOS) at any point during the next 18 months. QAT will then count the number of months the planning unit is stocked out and subdividing it in two different time windows: those months within lead time (1-6 months) and those within the planning window (7-18 months). The QPL will also denote the number of shipments being received in the next 1-6 months and the next 7-18 months.
 
-#### Other (Manual Problems)
+**Other (Manual Problems)**
 
 1. These are specific questions or clarifications manually entered by the supply plan reviewer that are not automatically flagged by QAT. The problem description, suggestion, and the criticality are determined by the supply plan reviewer. QAT does not conduct any specific logic for this problem as it must be manually added, updated, and resolved by the supply plan reviewer.
 
@@ -349,7 +349,7 @@ This calculation provide us cost of available product.
 ### 5. Inventory Turns:
 It is the ratio of consumption versus average stock. User can select to view the table in two ways: by country or by PU category. Can be multi-select for countries or PU category, highest level calculation (aggregation/average from each PU under program or from each program that contains that PU category). Then will calculate the turns for each planning unit under that program.
 
-#### Planned Inventory Turns (IT)
+**Planned Inventory Turns (IT)**
 
 **At PU level:**
 The calculation is done by determining the possible months of stock for each month over 12 months if the inventory rules worked perfectly considering the Planning Unit’s MIN and Reorder Interval.
@@ -382,7 +382,7 @@ For example:
 **At Country and/or PU category level:**
 *MODE (Planned inventory turns of all Planning units under a specific country / PU Category)*
 
-#### Actual Inventory Turns (IT)
+**Actual Inventory Turns (IT)**
 
 **At PU level:**
 *1. Total Consumption for the last 12 months / Average Stock on hand over last 12 months*
@@ -582,7 +582,7 @@ Adjusted Consumption in terms of planning unit is calculated by multiplying Adju
 
 ### 3. Reports & Outputs
 
-#### Compare & Select
+**Compare & Select**
 
 1. **Compare to Consumption Forecast:**
    Compare to Consumption Forecast is displayed only when there are both tree and consumption forecasts. It displays the values as:
@@ -597,7 +597,7 @@ Adjusted Consumption in terms of planning unit is calculated by multiplying Adju
    In the compare & select screen, users can select multiple tree forecasts as their final forecast, which will aggregate the monthly forecast quantities. Users cannot select multiple consumption forecasts or a combination of tree and consumption forecasts as their final forecast.
    *Note: Consumption Extrapolation Forecast Error and Compare & Select Forecast Error will match on both screens even if the historical range of data is limited.*
 
-#### Forecast Summary
+**Forecast Summary**
 
 1. **Stock or Unmet Demand:**
    Stock or Unmet demand is calculated as difference between sum of stock and existing shipments for a planning unit and total forecasted consumption.
