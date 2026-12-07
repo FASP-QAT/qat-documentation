@@ -303,7 +303,7 @@ While the tree structure stays constant throughout time, node percentages and va
 
 For more information and specific examples of changes over time, see [Modeling/Transfers](#d-modelingtransfers).
 
-#### Scenarios
+#### d. Scenarios
 
 **Using Scenarios:** Scenarios are used to model different values for the same tree. Scenarios are useful when users would like to analyze the outcome of different changes over time (ex: national target vs. status quo, different levels of seasonality, transitioning planning units at different rates, etc.), but would like to keep the same base structure. To create a tree with different structures (e.g. different regimens, different methodologies), it is recommended to create another tree (tip: utilize the duplicate tree function!). To add, edit, delete or inactivate a scenario, use the <img src={require('@site/static/img/media/image277.png').default} alt="gear" style={{ width: '16px', verticalAlign: 'middle' }} /> icon next to the scenario dropdown. Use the scenario dropdown to select which scenario to view and edit.
 
@@ -338,7 +338,7 @@ For more information and specific examples of changes over time, see [Modeling/T
 - By default, only active scenarios are shown. To view inactive scenarios, click the <img src={require('@site/static/img/media/image277.png').default} alt="gear" style={{ width: '16px', verticalAlign: 'middle' }} /> icon next to the scenario dropdown, followed by “Show Inactive”
 - Users can choose different tree-scenario combinations for each Planning Unit in the [Compare and Select](12-forecasting-module-reports-and-outputs.md#9a-compare-and-select) screen.
 
-#### Modeling/Transfers
+#### a. Modeling
 
 **Purpose:** If a node changes over time, a user can utilize the Modeling/Transfer tab to model growth/loss within a single node or a transfer from one node to another. Note that this functionality is only available for Number (#) Nodes and Percentage (%) Nodes (including Forecasting Units and Planning Units). User can still use the tab to view monthly data for Aggregation and Funnel nodes.
 
@@ -676,7 +676,7 @@ If user enters **Target Change (#):**
   ** These values don’t appear in the ‘Modeling Calculator’ section, but populate into the main node fields after use clicks “accept.”
 </p>
 
-#### Extrapolation
+#### c. Extrapolation
 
 **Purpose:** The extrapolation tab allows users to forecast future node values by extrapolating from past values. This functionality is only available for number nodes, and is similar to the ‘Extrapolation’ screen, but is conducted in a tree node instead. For a given node, users must choose between modeling/transfers or extrapolation, but cannot use both at the same time. More details on extrapolation methods can be found under [Extrapolation](#extrapolation).
 

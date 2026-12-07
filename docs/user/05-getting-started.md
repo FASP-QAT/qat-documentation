@@ -13,7 +13,7 @@ The QAT is primarily expected to be accessed via laptops and desktops with stand
 
 It is also suggested that each user of QAT have enough space on their C:drive to allow for storing browser cache data successfully. The amount of space needed depends on the size of the QAT program that is being downloaded and how many apps are currently running and utilizing browser data. Temporary storage is shared among all web apps running in the browser. This shared pool can be up to 1/3 of the of available disk space. Each app can then have up to 20% of the shared pool. For example, if the total available C:drive space is 60 GB, the shared pool is 20 GB; thus, QAT can potentially utilize up to 4 GB. This is calculated from 20% (up to 4 GB) of 1/3 (up to 20 GB) of the available C:drive space (60 GB).
 
-## B. Levels of Hierarchy in QAT
+## B. Levels of Hierarchy
 
 The QAT system has **three levels of hierarchy** for conducting operations. The hierarchy levels are as follows:
 
@@ -29,7 +29,7 @@ For more on functionality for Application- and Realm-level administrators, pleas
 
 **Programs** are a combination of Country, Technical Area (1 or more), Organization and Region. For example, **FASPonia**–ARV-MOH-National, is a supply planning program under the Global Health Realm for the management and planning of **antiretrovirals** for the ministry of health of the fictional country FASPonia, and the consumption and inventory data is captured at a national level (region).
 
-## C. User Roles and Permissions
+## C. User Roles
 
 Users can be assigned one of many roles available in QAT that define what level of data users have access to and how they interact with that data, according to the following hierarchy:
 
@@ -48,7 +48,7 @@ Please refer to [Annex 4: Business Functions](16-annex-4-business-functions.md#a
 
 ## D. Logging into QAT
 
-### 1. First-Time Login & Installing the PWA
+### 1. Forgot Password
 
 **How to log in to QAT for the first time (online)**
 1. If you do not have a user profile, please contact the realm administrator to create a new user account and corresponding role on your behalf.
@@ -159,7 +159,7 @@ _Reset Password Email_
 
 **Note:** *A QAT user password will be valid for up to one year from the date it is created/updated.*
 
-### 3. Working Offline
+### 2. Working Offline
 
 QAT is a hybrid tool and can be operated in both the online and offline mode. There are two ways to force the offline mode of QAT: on the login page before logging into QAT or under the profile settings after logging into QAT. It may be useful to switch to the offline mode of QAT when internet bandwidth is low.
 

@@ -9,7 +9,7 @@ sidebar_position: 15
 
 This matrix defines the permissions for every role within QAT. Permissions are categorized by functional area.
 
-## 12.A. Annex 3.A. Role Descriptions.
+## A. List of Roles
 
 <table style={{ borderCollapse: 'collapse', width: '100%', marginBottom: '20px', fontSize: '14px', fontFamily: 'var(--ifm-font-family-base)' }}>
   <thead>
@@ -68,7 +68,7 @@ This matrix defines the permissions for every role within QAT. Permissions are c
 
 ---
 
-## 12.B. Annex 3.B. Permissions Matrix.
+## B. Permission Matrix
 <div style={{ overflowX: 'auto' }}>
 <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '13px', fontFamily: 'var(--ifm-font-family-base)' }}>
   <thead>

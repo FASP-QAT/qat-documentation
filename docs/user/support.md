@@ -9,7 +9,7 @@ sidebar_position: 3
 
 ## A. Helpdesk
 
-### 1. Tickets for Adding/Updating Users and Master Data
+### 1. Add/Update User & Master Data
 When a user needs to either add or update a user or master data for any reason, they may do so by taking out a helpdesk ticket. Before requesting any additions or changes to the master data in QAT, the user should first check the realm-level master data (Realm Level Masters >> Product) and the Program Catalog Report to make sure the information does not already exist. For more information on how to access and use master data, please see [Program Management](06-managing-programs-and-versions.md#working-with-program-data) and [Realm Masters](13-annex-1-application-realm-administrator-manual.md#realm-masters). For information on how to access the Program Catalog, please see [Program Catalog](13-annex-1-application-realm-administrator-manual.md#product). To access the QAT Helpdesk:
 
 1. Users can access the QAT Helpdesk from two different locations in QAT:
@@ -43,7 +43,7 @@ _Add/Update User Screen_
 
 After submitting a ticket, the user will be assigned a Ticket Code number (ex: QAT-570). The user will also receive an email notification and the number of "Open Tickets" on the top ribbon in red will increase. This ticket number corresponds to the ticket number stored in the JIRA software management tool. For more information on managing tickets and the JIRA software management tool, please see [Managing Tickets](#managing-tickets).
 
-### 2. Requesting a Change
+### 3. Request a Change
 When a user has an idea for a new feature, functionality, or design element that would make QAT a better application for all users, such as a new report, removing an unnecessary column, etc., they may request a change through the QAT Helpdesk. All change request tickets will require a detailed description and screenshots. Once the technical team receives a user's change request ticket, it will be reviewed for feasibility and usefulness to all QAT users. If the change request is accepted, it will not be made available in QAT immediately, but will placed in a queue based on realm business priority, criticality, and LOE requirements. To request a change in QAT:
 
 1. Click on the QAT Helpdesk icon.
@@ -61,7 +61,7 @@ _Change Request Ticket_
 
 4. After submitting a ticket, the user will be assigned a Ticket Code number (ex: QAT-570). The user will also receive an email notification and the number of "Open Tickets" on the top ribbon in red will increase. This ticket number corresponds to the ticket number stored in the JIRA software management tool. For more information on managing tickets and the JIRA software management tool, please see [Managing Tickets](#managing-tickets).
 
-### 3. Reporting a Bug
+### 4. Report a Bug
 When a user comes across a potential system issue with QAT, they should attempt to troubleshoot it through an [application refresh](#h1-when-and-how-to-conduct-an-application-refresh) and/or [clearing site data](#h3-when-and-how-to-clear-site-data). If neither of these steps resolve the issue, the user should submit a helpdesk ticket to report the bug.
 
 The bug ticket will be addressed by the development team per the business priority, criticality and available 'capacity' via the incremental releases. The steps to raise a ticket in QAT is shown below:
@@ -78,7 +78,7 @@ The bug ticket will be addressed by the development team per the business priori
 
 _Report a Bug_
 
-### 4. Managing Tickets
+### 5. Managing Tickets
 For enhanced visibility, QAT will give users the option to manage and check the status of their tickets, whether they are adding/editing a user or master data, requesting a change, or reporting a bug. When a user submits a ticket, they will be assigned a Ticket Code number (ex: QAT-570). The user will also receive an email notification and the number of "Open Tickets" on the top ribbon in red will increase. This ticket number corresponds to the ticket number stored in the JIRA software management tool.
 
 | ![Helpdesk Ticket Code Number](/img/media/image35.png) | ![Number of Tickets on Top Ribbon](/img/media/image28.png) |
@@ -106,7 +106,7 @@ _JIRA Ticket Management_
 
 When a user comes across a potential system issue with QAT, they should attempt to troubleshoot the issue by trying the solutions outlined in this section, in the order they are described (i.e. try H1 first, and if that does not work, then attempt H2, and then H3). If none of these steps resolve the issue, the user should submit a helpdesk ticket to report the bug (see section on ‘[Reporting a Bug](#reporting-a-bug)’).
 
-### 1. When and How to Conduct an Application Refresh
+### 1. Application Refresh
 
 The QAT development team deploys incremental software releases to address the bugs and changes needed for the application. QAT prompt users to do so on the log-in screen after each release (see Figure 12). To conduct an application refresh, users should press "Ctrl" + "Shift" + "R" at the same time on their keyboard.
 
@@ -119,7 +119,7 @@ The QAT development team deploys incremental software releases to address the bu
 
 The application refresh can also be used to help troubleshoot any issues experienced while using QAT. After holding all 3 keys, the software should reload automatically. Note that the application refresh is different than simply refreshing the browser ("Ctrl" + "R").
 
-### 2. When and How to Conduct a Full Master Data Sync (MDS)
+### 2. Full Master Data Sync
 
 If an application refresh ("Ctrl" + "Shift" + "R") does not solve your software issue, you can try conducting a "Full Master Data Sync." To do so, please ensure you have a stable internet connection, and then click on the "Full Master Data Sync" link at the bottom of the application (see Figure 13). This solution is likely to work if you are experiencing master data issues that may be the result of unstable internet that disturbed the regular Master Data Sync (MDS) described in Section 2.J Navigation and Menu Bar.
 - In a regular MDS, only incremental changes are synced between the server and your local computer based on the last time a MDS was completed.
@@ -129,7 +129,7 @@ If an application refresh ("Ctrl" + "Shift" + "R") does not solve your software 
 
 _Full Master Data Sync_
 
-### 3. When and How to Clear Site Data
+### 3. Clear Site Data
 
 If refreshing QAT (Ctrl + Shift + R) and a Full Master Data Sync do not resolve the issue, the user should attempt to clear site data in order to troubleshoot the issue. Follow the below steps in order to clear site data on your QAT:
 
@@ -150,7 +150,7 @@ _Ctrl + Shift + I_
 
 _Clear Site Data_
 
-### 4. Troubleshooting Network Errors
+### 4. Network Errors
 Users may see the following error message when logging in or while using QAT:
 
 > "Network error. Please check your internet connection or contact your organizational IT department to ensure [api.quantificationanalytics.org/#](https://api.quantificationanalytics.org/#) and [www.quantificationanalytics.org/#](https://www.quantificationanalytics.org/#) are whitelisted for firewall access."

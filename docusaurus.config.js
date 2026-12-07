@@ -108,6 +108,10 @@ const config = {
           autoCollapseCategories: true,
         },
       },
+      tableOfContents: {
+        minHeadingLevel: 2,
+        maxHeadingLevel: 4,
+      },
       navbar: {
         title: 'Home',
         logo: {
@@ -122,8 +126,8 @@ const config = {
             position: 'left',
           },
           {
-            type: 'docSidebar',
-            sidebarId: 'userSidebar',
+            type: 'doc',
+            docId: 'user/getting-started',
             label: 'User Manual',
             position: 'left',
           },

@@ -22,7 +22,7 @@ Different extrapolation models will utilize different statistical methods to est
 2. **[Adjust](#a2-adjustments)** actual consumption data by adding reporting rate and stockouts, and/or interpolating missing data.
 3. **[Extrapolate](#a3-extrapolation)** actual consumption data to produce a forecast. QAT has five different extrapolation methods to choose from: Moving Averages, Semi-Averages, Linear Regression, Triple Exponential Smoothing (TES, Holt-Winters), and Auto-Regressive Integrated Moving Average (ARIMA).
 
-## A. Import from QAT Supply Plan & Data Entry
+## A. Import from QAT Supply Plan
 
 There are two ways a user can add actual consumption data to their program:
 1. Importing actual consumption data from an existing program in the QAT Supply Planning module, or
@@ -97,7 +97,7 @@ There are two ways a user can add actual consumption data to their program:
         <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 164: Graphical Display of Manually Entered Actual Consumption Data</p>
         </div>
 
-## B. Adjustments
+## B. Data Entry & Adjustment
 
 **Purpose:** Enable users to prepare historical consumption data before moving on to the 'Extrapolation' screen. Historical actual consumption can be quantities sold, quantities dispensed to user, or quantities issued by storage facilities. On this screen, users can adjust historical consumption data that has been either manually entered on this screen or that has been imported from a QAT supply plan program (if you desire to import, please proceed first to the 'Import from QAT Supply Plan' screen).
 

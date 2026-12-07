@@ -7,11 +7,12 @@ sidebar_position: 14
 
 # Annex 2: Business Rules
 
-## A. Introduction
 
 This document outlines the key formulas and business rules that underpin the Quantification Analytics Tool (QAT) application.
 
-## B. Supply Planning Module: Supply Planning
+## A. Supply Planning Module
+
+### 1. Supply Planning
 
 1. **Opening Balance:**
    Opening balance for a month is the same as that of the Ending balance of last month and if that is the first month then the opening balance is 0.
@@ -258,9 +259,9 @@ This document outlines the key formulas and business rules that underpin the Qua
       
       We repeat this same process for the rest of batches till unallocated LEFO is not equal to 0.
 
-## C. Supply Planning Module: QAT Problem List
+### 2. QAT Problem List
 
-### C1. Data Quality
+#### Data Quality
 
 1. **Missing recent actual consumption inputs (within the last &lt;%X %&gt; months):**
    a. **Suggestion:** *Please provide Actual consumption in &lt;%REGION %&gt; region for the month of &lt;%DT %&gt;.*
@@ -276,7 +277,7 @@ This document outlines the key formulas and business rules that underpin the Qua
      i. QPL will check actual consumption inputs for the current month (consider as t) and for the month which will be current month minus two months (consider as t-2) i.e. t and t-2 if both the months have actual consumption and current month minus one month (consider as t-1) i.e. t-1 don't have actual consumption. Then in this case the problem is flagged.
      ii. QPL will check actual consumption inputs for the current month minus one month (consider as t-1) and for the month which will be current month minus three months (consider as t-3) i.e. t-1 and t-3 if both the months have actual consumption and current month minus two month (consider as t-2) i.e. t-2 don't have actual consumption. Then in this case the problem is flagged.
 
-### C2. Procurement Schedule
+#### Procurement Schedule
 
 1. **Shipments have receive dates more than &lt;%X%&gt; days in the past:**
    a. **Suggestion:** *Please check to make sure shipment &lt;%SHIPMENT_ID %&gt; was received, and update either the receive date or the shipment status.*
@@ -286,7 +287,7 @@ This document outlines the key formulas and business rules that underpin the Qua
    a. **Suggestion:** *Based on lead times, shipment &lt;%SHIPMENT_ID%&gt; should have been submitted by now. Please double-check to ensure that the status or receive date is accurate.*
    b. **Logic:** QPL will check the submitted date for all the shipments and if the submitted date is past and has also crossed the buffer time period then the problem is flagged. For example, the buffer time for this problem is 3 days. Hence if the submitted date of the shipment plus the buffer days have already passed, then the problem is flagged for each shipment.
 
-### C3. Supply Planning
+#### Supply Planning
 
 1. **No Forecasted consumption &lt;%X %&gt; months into the future:**
    a. **Suggestion:** *Please provide Forecasted consumption in &lt;%REGION %&gt; region for the month of &lt;%DT %&gt;.*
@@ -312,11 +313,11 @@ This document outlines the key formulas and business rules that underpin the Qua
    a. **Suggestion:** *Consider planning & ordering, expediting, or increasing shipment quantity. Communicate the potential stockout(s) with relevant stakeholders.*
    b. **Logic:** QPL will check to see if each planning unit is stocked out (zero MOS) at any point during the next 18 months. QAT will then count the number of months the planning unit is stocked out and subdividing it in two different time windows: those months within lead time (1-6 months) and those within the planning window (7-18 months). The QPL will also denote the number of shipments being received in the next 1-6 months and the next 7-18 months.
 
-### C4. Other (Manual Problems)
+#### Other (Manual Problems)
 
 1. These are specific questions or clarifications manually entered by the supply plan reviewer that are not automatically flagged by QAT. The problem description, suggestion, and the criticality are determined by the supply plan reviewer. QAT does not conduct any specific logic for this problem as it must be manually added, updated, and resolved by the supply plan reviewer.
 
-## D. Supply Planning Module: Other QAT Reports
+### 3. Reports
 
 ### 1. WAPE (Weighted Absolute Percentage Error):
 WAPE (Weighted Absolute Percentage Error) is being used to calculate forecast error. This calculation is used in forecast error reports which helps supply plan owners to review forecast error in order to monitor the strength for their forecast. The WAPE formula is using the previous 3-12 months of data depending on the selection in the ‘Time Window’ dropdown.
@@ -415,7 +416,9 @@ This report calculates the expired quantity for each planning unit as well as th
 **Formula:**
 *Total Cost of Expiry = Expiring Quantity * Unit-price of product from shipment (if batch didn’t come from shipment, default catalog price is used)*
 
-## E. Forecasting Module: Tree Forecasts
+## B. Forecasting Module
+
+### 1. Tree Forecasts
 
 ### 1. Aggregation Node:
 Value for the aggregation node for a month is calculated as sum of the values of the children nodes for that same month.
@@ -497,7 +500,7 @@ There is only one type of modeling/transfer that can be applied:
     *Value of transfer from node for a month = (Value defined at the node - Linear % point Value) * Node value of parent / 100*
     *Value of transfer to node for a month = (Value defined at the node + Linear % point Value) * Node value of parent / 100*
 
-## F. Forecasting Module: Consumption Forecast
+### 2. Consumption Forecasts
 
 ### 1. Interpolate:
 QAT interpolates by finding the nearest values on either side (before or after the blank), calculates the straight line in between them and uses that straight-line formula to calculate the value for the blank(s). Note that QAT will not interpolate for months where actual consumption is zero. QAT will only interpolate if there is at least one data point before and one data point after the blank value(s).
@@ -577,9 +580,9 @@ Adjusted Consumption in terms of planning unit is calculated by multiplying Adju
     * *A tool tip is shown on the top column noting “Percentage of monthly actual consumption quantity from the Supply Plan program that will be imported into the Forecast Program.*
     * *This is to allow a specific percentage to be used if not all 100% is needed.*
 
-## G. Forecasting Module: Reports & Outputs
+### 3. Reports & Outputs
 
-### G1. Compare & Select
+#### Compare & Select
 
 1. **Compare to Consumption Forecast:**
    Compare to Consumption Forecast is displayed only when there are both tree and consumption forecasts. It displays the values as:
@@ -594,7 +597,7 @@ Adjusted Consumption in terms of planning unit is calculated by multiplying Adju
    In the compare & select screen, users can select multiple tree forecasts as their final forecast, which will aggregate the monthly forecast quantities. Users cannot select multiple consumption forecasts or a combination of tree and consumption forecasts as their final forecast.
    *Note: Consumption Extrapolation Forecast Error and Compare & Select Forecast Error will match on both screens even if the historical range of data is limited.*
 
-### G2. Forecast Summary
+#### Forecast Summary
 
 1. **Stock or Unmet Demand:**
    Stock or Unmet demand is calculated as difference between sum of stock and existing shipments for a planning unit and total forecasted consumption.
@@ -632,7 +635,7 @@ Adjusted Consumption in terms of planning unit is calculated by multiplying Adju
    **Formula:**
    *Total Cost = Sum of Procurements Needed + Freight Cost*
 
-## H. Supply Planning and Forecasting Module: Uploading Versions
+## C. Version Uploads
 
 The below section details the different conditions that QAT looks for when identifying conflicts in a version upload (for both a supply plan program and a forecast program).
 

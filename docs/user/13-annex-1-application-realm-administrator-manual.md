@@ -7,11 +7,11 @@ sidebar_position: 13
 
 # Annex I: Application & Realm Administrator Manual
 
-## A. Introduction
+### Overview
 
 While the focus of the user manual is to guide program administrators and users on how to supply plan in QAT, the objective of this annex is to provide guidance on functionalities available to application and realm administrators only. Application masters are mainly available to the App Administrator (with a few exceptions), while Realm Level Masters are available to both App and Realm Administrators.
 
-## B. Application Dashboard
+## A. Dashboard
 
 The functions available on the Forecasting Application Dashboard will be visible according to the **user's role**. Below is an explanation of the tiles unique to App and Realm Level Admins. For an explanation of other tiles (tickets and program), please see [Navigation and Menu Bar](05-getting-started.md#j-navigation-and-menu-bar). See [QAT Dashboard](05-getting-started.md#l-qat-dashboard) for information on the enhanced supply planning dashboard.
 
@@ -41,7 +41,7 @@ In the screenshot below, the role assigned is **"Realm Level Admin"**.
 
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Table 11: App and Realm Admin Tiles</p>
 
-## C. Managing Master Data
+### Managing Master Data
 
 **Application Masters** is the top-most data hierarchy level in QAT. Application master data applies to all the Realms and Programs within QAT. Most of it is only accessible to Application Admins, though a few of the Application functions are available to Realm Admins such as adding and updating users and assigning roles to users. Application Admins can select the specific application-wide master data they want to add or update.
 
@@ -49,9 +49,9 @@ In the screenshot below, the role assigned is **"Realm Level Admin"**.
 
 **Program Level Masters** is the third level of hierarchy in QAT. While program admins cannot add programs, they can update the program information (e.g., lead times, freight costs, etc.) within their assigned program(s). Program Admin and Program Users can also add and update the program's data (consumption, inventory, shipments).
 
-## C1. Application Masters
+## B. Application Masters
 
-### a. Database Translation
+### 1. Database Translations
 
 <div style={{ display: 'flex', flexDirection: 'row', gap: '20px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
   <div style={{ flex: '1 1 300px' }}>
@@ -68,7 +68,7 @@ In the screenshot below, the role assigned is **"Realm Level Admin"**.
 <img src={require('@site/static/img/media/image338.png').default} alt="Database Language Translation Screen" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 194: Database Language Translation Screen</p>
 
-### b. Label Translation
+### 2. Label Translations
 
 The Label translation screen is used to translate "static labels" that do not reference other QAT labels and are not part of drop-down lists. Table column headers are an example of a static label in QAT.
 
@@ -79,7 +79,7 @@ To edit a translation, double-click that cell and input the desired text. Then c
 <img src={require('@site/static/img/media/image339.png').default} alt="Label Translation Screen" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 195: Label Translation Screen</p>
 
-### c. Country
+### 3. Country
 
 QAT displays a Country table listing all default countries in the application, but new countries can be added, as needed.
 
@@ -111,7 +111,7 @@ QAT displays a Country table listing all default countries in the application, b
 <img src={require('@site/static/img/media/image342.png').default} alt="Add Country Screen" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 198: Add Country Screen</p>
 
-### d. Currency
+### 4. Currency
 
 **To view a list of the current currencies that are in QAT:**
 
@@ -137,7 +137,7 @@ QAT displays a Country table listing all default countries in the application, b
 2. Click on the currency that needs to be changed or updated.
 3. Update the information as needed and then click on the "Update" button.
 
-### e. Dimension
+### 5. Dimension
 
 Dimensions denote various measurable values, such as length, volume, weight, or height.
 
@@ -167,7 +167,7 @@ Dimensions denote various measurable values, such as length, volume, weight, or 
 2. Click on the dimension that needs to be changed or updated.
 3. Update the information as needed and then click on the "Update" button.
 
-### f. Language
+### 6. Language
 
 QAT is avaibble in four different languages: English, French, Spanish, and Portuguese.
 
@@ -197,7 +197,7 @@ QAT is avaibble in four different languages: English, French, Spanish, and Portu
 2. Click on the language that needs to be changed or updated.
 3. Update the information as needed and then click on the "Update" button. This can include "disabling" a language or making one "active."
 
-### g. Roles
+### 7. Roles
 
 Application Administrators are able to create and edit role types for the entire application as the need arises to modify the business rules that certain roles can access. For a list of the current roles, access, and associated functions, please see [Annex 3: User Role Matrix](15-annex-3-user-role-matrix.md).
 
@@ -231,7 +231,7 @@ Application Administrators are able to create and edit role types for the entire
 <img src={require('@site/static/img/media/image351.png').default} alt="Edit Role Screen" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 207: Edit Role Screen</p>
 
-### h. Realm
+### 8. Realm
 
 QAT is subdivided into realms, each one governed by their own master data (inclusive of product catalog, funder names, procurement agent names, etc.). Future realms could be set up for other fields such as education supply chains, agriculture supply chains, etc. For information and functions that can be performed by a Realm Admin, see [Realm Level Masters](#e-realm-masters).
 
@@ -277,7 +277,7 @@ QAT is subdivided into realms, each one governed by their own master data (inclu
 <img src={require('@site/static/img/media/image355.png').default} alt="Map Countries" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 211: Mapping countries to a Realm</p>
 
-### i. Users
+### 9. User
 
 Adding and updating users and their roles/access controls is available to both application administrators and realm administrators.
 
@@ -308,7 +308,7 @@ Adding and updating users and their roles/access controls is available to both a
   </div>
 </div>
 
-### j. Usage Period
+### 10. Usage Period
 
 Usage period is used in the forecasting module for users to associate a time period with certain elements of the forecast (e.g. how often a planning unit is used).
 
@@ -332,7 +332,7 @@ Usage period is used in the forecasting module for users to associate a time per
 2. Double-Click on the usage period name or conversion factor that needs to be changed or updated. To de-activate or re-activate, select the checkbox.
 3. Update the information as needed and then click on the "Submit" button. This can include "disabling" a usage period or making one "active."
 
-### k. Unit
+### 11. Unit
 
 Unit is a fixed quantity (in this case a value like mL, gm or even Box) used as a standard of measurement.
 
@@ -370,13 +370,13 @@ The user manual can be uploaded at any time by an application admin.
 3. Select the user manual you want to upload, from your computer. Note that the file must be in PDF format.
 4. Click "Submit".
 
-## C2. Realm Masters
+## C. Realm Masters
 
 The QAT application is subdivided into Realms, each with their own master data (inclusive of product catalog, funder names, procurement agent names, etc.) Realm is the second level of hierarchy in the QAT system.
 
 A Realm covers all the programs and their supply plans. For example, "Global Health" is a Realm under which various programs are managed. Other realms could be set up for other fields such as education supply chains, agriculture supply chains, etc.
 
-### a. Country
+### 1. Country
 
 The Country menu under Realm Level Masters allows Application and Realm Admins to create/assign regions to previously created countries.
 
@@ -501,7 +501,7 @@ along with manufacturer-specific commodity attributes.
 2. Click on the manufacturer that needs to be updated.
 3. Enter the required information and click on the “Update” button.
 
-### f. Organization
+### 2. Organization
 
 An organization is a group of people with a particular purpose, which can be a private or government body.
 **Application**, **Realm Admins**, **Program Admin**, **Program User** and **Guest User** can list/view
@@ -527,7 +527,7 @@ organizations.
 2. Click on the record that needs to be updated.
 3. Enter the required information and click on the "Update" button.
 
-### g. Organization Type
+### 3. Organization Type
 
 Organization names can be customized per user need; however, in order to maintain standardization
 through master data, QAT includes an “organization type” that can be managed by a realm administrator.
@@ -574,7 +574,7 @@ ganization types.
 3. Enter the required details.
 4. Click "Submit" to save changes or "Cancel" to close the form without saving.
 
-### h. Product
+### 4. Product
 
 QAT supports data standardization within each realm through master data management. An essential piece
 of master data are products. In QAT, “Product” refers to the multiple tiers of commodities that should be
@@ -725,7 +725,7 @@ Tracer categories are a second tier, less broad grouping of product types specif
 </div>
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 237: Update Tracer Category</p>
 
-### i. Equivalency Unit
+### 5. Equivalency Unit
 
 Equivalency Unit enables users to manage aggregate data across product that are different, but related. Equivalency Units can be used in the [compare and select forecast screen](12-forecasting-module-reports-and-outputs.md#a-compare-and-select), the [monthly forecast screen](12-forecasting-module-reports-and-outputs.md#b-monthly-forecast), the [forecast error (monthly) screen](09-supply-planning-module-reports.md#d2-forecast-error-monthly) and the [supply plan report](08-supply-planning-module-supply-planning.md#g-supply-plan-report).
 
@@ -790,7 +790,7 @@ For example, a user is forecasting medicines to treat QATitis, a condition where
 
 If you don't see an equivalency unit that you would like to map or you would like to edit an existing equivalency unit, click on the Manage Equivalency Unit button in top right of the screen. From there, you can edit a pre-existing equivalency unit or select 'Add Row' and add a new one.
 
-### j. Technical Area
+### 6. Technical Area
 
 Technical Area is a key component of a QAT program and specifies the focus of that program. For example, in the Global Health Realm, the technical areas are aligned with medical conditions or health care, treatment and prevention programs such as Malaria, Family Planning and HIV/AIDS, each of which requires a variety of medicines and supplies. **Application Admins and Realm Admins** can add/update Technical Area(s).
 
@@ -952,7 +952,7 @@ Note: QAT does not allow to put space before starting the name of procurement ag
 3. Enter the required details.
 4. Click "Update" to save changes or "Cancel" to close the form without saving.
 
-### m. Forecast Method
+### 7. Forecast Method
 
 This screen enables realm admins to add or edit forecast methods which can be used by users when creating forecast programs.
 

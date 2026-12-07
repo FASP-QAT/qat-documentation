@@ -178,7 +178,7 @@ The following sections will cover how to update existing shipments and create ne
 **Reminder**: Tool tips are provided to help guide where to update specific parameters. These provide clarity into what users need to update.
 
 
-#### Recalculate Button
+#### b. Recalculate Button
 For planned shipments in the future, QAT will suggest a revised shipment quantity as an early warning to avoid going below minimum stock levels. Just like suggested shipments (see [Creating a New Shipment](#c2-creating-a-new-shipment)), QAT will only provide the recalculate button if the shipment falls in a month that is below min followed by at least two months that also below minimum stock level. The quantity recommended by the recalculate button will follow the same logic as the QAT suggested shipments (see **Rules for Suggested Shipments below**).
 
 Below are the steps to use the recalculate button in the Supply Planning screen:
@@ -466,65 +466,7 @@ To access these scenarios:
 
 **Note:** Only the Problem associated with the programs that have been downloaded by the user in their local machine will appear in the QAT Problem List. For details on how to download specific programs and versions, refer to the [Download Program](./06-managing-programs-and-versions.md#b-downloaddelete) section of the User Manual.
 
-### 1. Problem Statuses
-Each Problem that is flagged in the QAT Problem List will have a separate line. This will have the associated planning unit, a description of the problem, a suggestion on how to fix the problem, the problem status, user notes, a checkbox for identifying if the problem has been reviewed, the latest reviewer notes (as applicable), the date it was last reviewed and the criticality.
-
-![Aspects QAT Problem List](/img/media/image199.png)
-*Aspects QAT Problem List*
-
-QAT Problems can be subdivided into four main categories: Data Quality, Procurement Schedule, Supply Planning, and Other. They are also assigned to different levels of criticality: Low (blue), Medium (yellow), High (orange), and Critical (red). The criticality informs users the extent to which a problem affects the quality of the supply plan. However, regardless of criticality, all problems must be “In-compliance” or “Addressed” in the QAT Problem List in order for a program to be uploaded as a Final Version. There are five main statuses associated with the individual problems in the QAT Problem List:
-
-1. **In-Compliance** – Issue has been closed through data entry by the user. Status will be automatically changed, and notes are not required.
-
-   Example – *A planning unit is missing actual consumption in the last 3 months. A user enters actual consumption data for the last 3 months. QAT automatically marks this as 'in-compliance'.*
-2. **Resolved** – Issue has been manually marked by reviewer as 'resolved'. The reviewer uses this status if this issue will unlikely be corrected via data entry and also does not require further notes in the future. Only a reviewer can mark an issue as 'resolved'.
-
-   Example – *A planning unit gets flagged for not following dynamic forecasting. The user enters a note that this planning unit does not follow dynamic forecasting as it is not a seasonal product. The reviewer marks this as resolved because the explanation will most likely not change in the future.*
-3. **Addressed** – Issue has been manually marked by either reviewer or user as 'addressed'. The user applies this status when they cannot resolve the issue through data entry. This status must be accompanied by a note. The reviewer uses this status if this issue cannot be resolved in this review period, but will be resolved in the future, most likely in a few periods, rather than before the next review.
-
-   Example – *A planning unit being phased out only has 8 months of forecasted consumption in the future instead of 18. This is acceptable as it is a phasing out planning unit, but the user will still need to de-activate the planning unit once it is fully phased out, which is why the issue is marked as 'addressed' instead of 'resolved'.*
-4. **Open** – This problem has been automatically flagged by QAT, or the problem has been manually marked by the reviewer as ‘Open’. The reviewer could use this status when rejecting a supply plan to indicate that the notes are not accepted.
-
-   Example – *A user has a planning unit that is missing actual consumption data in the last 3 months. QAT will automatically flag this as 'Open'. If the problem has been 'Addressed' when uploaded and approved, the problem will revert back to the 'Open' status for the next submission.*
-5. **Reviewed** - The issue has been reviewed by the supply plan reviewer. This field is only editable by the supply plan reviewer.
-
-### 2. Closing and Addressing Problems
-
-1. **Closing a problem via data entry:** to change an ‘Open’ problem to one that is ‘In-compliance,’ the user will need to complete the suggestion provided in the “Suggestion” column for the specific problem. For example, the suggestion may be to “provide actual consumption” for specific months. Thus, the user will need to:
-
-   ![Closing a Problem Example](/img/media/image200.png)
-   *Closing a Problem Example*
-
-   <ol style={{listStyleType: 'lower-alpha'}}>
-     <li>Navigate to the Consumption Data Entry screen by either clicking directly on the Problem (which will open a new QAT window) or by clicking on Supply Plan Data → Consumption Data.</li>
-     <li>From the consumption data entry screen, the user will add actual consumption for the requested months. For instructions on how to add consumption, please refer to <a href="./07-supply-planning-module-program-data.md#consumption-data">Consumption Data</a>.</li>
-     <li>Navigate back to the QAT Problem List and click Recalculate to refresh the QAT Problem List to include the most recent addition of actual consumption data. The previously flagged problem should now be “In-compliance” and no longer be flagged by the QAT Problem List.</li>
-   </ol>
-
-   ![QAT Problem List Recalculate/Refresh](/img/media/image201.png)
-   *FQAT Problem List Recalculate/Refresh*
-
-2. **Addressing a problem with a comment:** If a problem that has been flagged in the QAT Problem List cannot be fixed and made 'In-compliance' through data entry as recommended in the "Suggestion" column, a user can provide a comment and manually change the status to "Addressed." For example, a planning unit may be overstock/understocked and the suggestion to "re-evaluate supply plan to meet the min/max parameters" is presented. If a user is unable to fix this problem via data entry, they will need to address the problem:
-   <ol style={{listStyleType: 'lower-alpha'}}>
-     <li>Double-click on the Problem Status dropdown for that problem and choose "Addressed." Users must provide an explanatory note in the Notes column for all problems marked as "Addressed."</li>
-   </ol>
-
-   ![Addressing a Problem & Adding a Note](/img/media/image202.png)
-   *Addressing a Problem & Adding a Note*
-
-   **Note:** the user can also see in the "Problem Transaction Details" screen by right clicking on the Problem. This area will show the user past notes, reviewers, dates reviewed, etc.
-
-   ![Problem Transaction Right Click](/img/media/image203.png)
-   *Figure Problem Transaction Right Click*
-
-   ![Problem Transaction Details](/img/media/image204.png)
-   *Figure: Problem Transaction Details*
-
-   <ol style={{listStyleType: 'lower-alpha'}} start="2">
-     <li>Click "Update." The QAT Problem List will now include the most recent addition of explanatory notes and the status.</li>
-   </ol>
-
-### 3. Explanation of Problems
+### 1. Explanation of Problems
 
 - **Missing recent actual consumption inputs (within the last 3 months)**
   If a planning unit is missing recent actual consumption data inputs within the last three months, it will be flagged in the QAT Problem List. If the inputs are filled in for any of these last three months, whether it is one month or all three months, the problem will not be flagged by the system.
@@ -589,3 +531,64 @@ QAT Problems can be subdivided into four main categories: Data Quality, Procurem
 
 - **Other – Manual**
   These are specific questions or clarifications manually entered by the supply plan reviewer that are not automatically flagged by QAT. These problems could be items that supply plan reviewer wants addressed that quarter before finalizing or a reminder for the next quarterly submission. The problem description, suggestion, and the criticality are determined by the supply plan reviewer.
+
+
+### 2. Problem Statuses
+Each Problem that is flagged in the QAT Problem List will have a separate line. This will have the associated planning unit, a description of the problem, a suggestion on how to fix the problem, the problem status, user notes, a checkbox for identifying if the problem has been reviewed, the latest reviewer notes (as applicable), the date it was last reviewed and the criticality.
+
+![Aspects QAT Problem List](/img/media/image199.png)
+*Aspects QAT Problem List*
+
+QAT Problems can be subdivided into four main categories: Data Quality, Procurement Schedule, Supply Planning, and Other. They are also assigned to different levels of criticality: Low (blue), Medium (yellow), High (orange), and Critical (red). The criticality informs users the extent to which a problem affects the quality of the supply plan. However, regardless of criticality, all problems must be “In-compliance” or “Addressed” in the QAT Problem List in order for a program to be uploaded as a Final Version. There are five main statuses associated with the individual problems in the QAT Problem List:
+
+1. **In-Compliance** – Issue has been closed through data entry by the user. Status will be automatically changed, and notes are not required.
+
+   Example – *A planning unit is missing actual consumption in the last 3 months. A user enters actual consumption data for the last 3 months. QAT automatically marks this as 'in-compliance'.*
+2. **Resolved** – Issue has been manually marked by reviewer as 'resolved'. The reviewer uses this status if this issue will unlikely be corrected via data entry and also does not require further notes in the future. Only a reviewer can mark an issue as 'resolved'.
+
+   Example – *A planning unit gets flagged for not following dynamic forecasting. The user enters a note that this planning unit does not follow dynamic forecasting as it is not a seasonal product. The reviewer marks this as resolved because the explanation will most likely not change in the future.*
+3. **Addressed** – Issue has been manually marked by either reviewer or user as 'addressed'. The user applies this status when they cannot resolve the issue through data entry. This status must be accompanied by a note. The reviewer uses this status if this issue cannot be resolved in this review period, but will be resolved in the future, most likely in a few periods, rather than before the next review.
+
+   Example – *A planning unit being phased out only has 8 months of forecasted consumption in the future instead of 18. This is acceptable as it is a phasing out planning unit, but the user will still need to de-activate the planning unit once it is fully phased out, which is why the issue is marked as 'addressed' instead of 'resolved'.*
+4. **Open** – This problem has been automatically flagged by QAT, or the problem has been manually marked by the reviewer as ‘Open’. The reviewer could use this status when rejecting a supply plan to indicate that the notes are not accepted.
+
+   Example – *A user has a planning unit that is missing actual consumption data in the last 3 months. QAT will automatically flag this as 'Open'. If the problem has been 'Addressed' when uploaded and approved, the problem will revert back to the 'Open' status for the next submission.*
+5. **Reviewed** - The issue has been reviewed by the supply plan reviewer. This field is only editable by the supply plan reviewer.
+
+
+### 3. Closing Problems
+
+1. **Closing a problem via data entry:** to change an ‘Open’ problem to one that is ‘In-compliance,’ the user will need to complete the suggestion provided in the “Suggestion” column for the specific problem. For example, the suggestion may be to “provide actual consumption” for specific months. Thus, the user will need to:
+
+   ![Closing a Problem Example](/img/media/image200.png)
+   *Closing a Problem Example*
+
+   <ol style={{listStyleType: 'lower-alpha'}}>
+     <li>Navigate to the Consumption Data Entry screen by either clicking directly on the Problem (which will open a new QAT window) or by clicking on Supply Plan Data → Consumption Data.</li>
+     <li>From the consumption data entry screen, the user will add actual consumption for the requested months. For instructions on how to add consumption, please refer to <a href="./07-supply-planning-module-program-data.md#consumption-data">Consumption Data</a>.</li>
+     <li>Navigate back to the QAT Problem List and click Recalculate to refresh the QAT Problem List to include the most recent addition of actual consumption data. The previously flagged problem should now be “In-compliance” and no longer be flagged by the QAT Problem List.</li>
+   </ol>
+
+   ![QAT Problem List Recalculate/Refresh](/img/media/image201.png)
+   *FQAT Problem List Recalculate/Refresh*
+
+2. **Addressing a problem with a comment:** If a problem that has been flagged in the QAT Problem List cannot be fixed and made 'In-compliance' through data entry as recommended in the "Suggestion" column, a user can provide a comment and manually change the status to "Addressed." For example, a planning unit may be overstock/understocked and the suggestion to "re-evaluate supply plan to meet the min/max parameters" is presented. If a user is unable to fix this problem via data entry, they will need to address the problem:
+   <ol style={{listStyleType: 'lower-alpha'}}>
+     <li>Double-click on the Problem Status dropdown for that problem and choose "Addressed." Users must provide an explanatory note in the Notes column for all problems marked as "Addressed."</li>
+   </ol>
+
+   ![Addressing a Problem & Adding a Note](/img/media/image202.png)
+   *Addressing a Problem & Adding a Note*
+
+   **Note:** the user can also see in the "Problem Transaction Details" screen by right clicking on the Problem. This area will show the user past notes, reviewers, dates reviewed, etc.
+
+   ![Problem Transaction Right Click](/img/media/image203.png)
+   *Figure Problem Transaction Right Click*
+
+   ![Problem Transaction Details](/img/media/image204.png)
+   *Figure: Problem Transaction Details*
+
+   <ol style={{listStyleType: 'lower-alpha'}} start="2">
+     <li>Click "Update." The QAT Problem List will now include the most recent addition of explanatory notes and the status.</li>
+   </ol>
+
