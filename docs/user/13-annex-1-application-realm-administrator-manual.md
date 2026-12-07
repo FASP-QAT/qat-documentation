@@ -359,7 +359,7 @@ Unit is a fixed quantity (in this case a value like mL, gm or even Box) used as 
 <img src={require('@site/static/img/media/image359.png').default} alt="Updating a Unit Screen" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 215: Updating a Unit Screen</p>
 
-### l. Upload User Manual
+**l. Upload User Manual**
 
 The user manual can be uploaded at any time by an application admin.
 
@@ -398,7 +398,7 @@ A region could be "National" for single-region programs, or it could be any numb
 <img src={require('@site/static/img/media/image361.png').default} alt="Adding multiple regions to a country" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 217: Adding multiple regions to a country</p>
 
-### b. Data Source
+**b. Data Source**
 
 A data source is the location where data that is being entered into QAT originates from. Users should apply data sources to all transactional records (Consumption, Inventory, Adjustments and Shipments) in QAT. The user selects data sources as required from drop down lists. The selection of data sources for each transactional record will depend on which Data Source Type that applies to that type of transactional record. **Application and Realm Admins** can add/edit Data source(s) as follows:
 
@@ -422,7 +422,7 @@ Go to the top right corner in the "Data Source" screen and click on the blue "+"
 6. Click on the "Submit" button.
 7. Click on the "Cancel" button to keep the existing information.
 
-### c. Data Source Type
+**c. Data Source Type**
 
 Refers to the type of data a source is providing information for. There are four data source types: actual consumption, forecast consumption, inventory, shipments. **Application and Realm Admins** can add/edit Data Source Type.
 
@@ -446,7 +446,7 @@ Type” will be opened.
 2. Click on any parameter that needs to be changed or updated.
 3. Click on the "Update" button.
 
-### d. Funding Source
+**d. Funding Source**
 
 Funding Source refers to the entity providing funding for procurement for the program. **Application and Realm Admins** can add/edit Funding Sources
 
@@ -475,7 +475,7 @@ close the form without saving.
 <img src={require('@site/static/img/media/image367.png').default} alt="Adding a Funding Source" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 223: Adding a Funding Source</p>
 
-### e. Manufacturer
+**e. Manufacturer**
 
 The manufacturer of a commodity is master data that is not accessible/visible to main users of QAT.
 However, they are part of shipment/order data that can/will be received from order management systems
@@ -582,7 +582,7 @@ configured and managed by realm: forecasting units, planning units, procurement 
 reporting units. Products in QAT can be edited/added by Application or Realm Admins, except for the alternate reporting units, which are managed at the country/program level. Country-level users can
 also request new planning/forecasting units to be added to the QAT catalog by raising a ticket.
 
-#### Forecasting Unit
+**Forecasting Unit**
 
 The forecasting unit is the QAT equivalent of the product base unit. It will be used for estimating future
 demand, i.e., the forecast. For example: one tablet, one milliliter, one condom. These forecasting units have a
@@ -615,7 +615,7 @@ TLD, Bottle of 180 tablets, etc.) may relate to a single forecasting unit (e.g.,
 4. Edit the required information.
 5. Click on “Update” to save the changes.
 
-#### Planning Unit
+**Planning Unit**
 
 <img src={require('@site/static/img/media/image232.png').default} alt="List of Planning Units" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>figure 232: List of Planning Units</p>
@@ -636,7 +636,7 @@ TLD, Bottle of 180 tablets, etc.) may relate to a single forecasting unit (e.g.,
 4. Edit the required information.
 5. Click on "Update" to save the changes.
 
-#### Planning Unit Volume
+**Planning Unit Volume**
 
 As mentioned in the Planning Unit section, planning units can have volumetrics attributed to them to enable more detailed planning. However, this screen is view only for program Admins, and its purpose is to show volumetric data for each planning unit, not to edit or add. **Application and Realm admins** can add/edit planning unit volumetric data in the Planning Unit screen.
 
@@ -654,7 +654,7 @@ Application and Realm admins can add/edit planning unit volumetric data from the
 <img src={require('@site/static/img/media/image380.png').default} alt="Adding volumetric data to planning units" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>FFigure 233: Adding volumetric data to planning units</p>
 
-#### Planning Unit Category
+**Planning Unit Category**
 
 At the realm-level, planning units should grouped in broad categories, such as HIV/AIDS pharmaceuticals, Reproductive Health Pharmaceuticals & Devices (in the Global Health Realm) in order to filter searches and reports. **Application and Realm Admins** can add/edit planning unit categories.
 
@@ -667,11 +667,11 @@ At the realm-level, planning units should grouped in broad categories, such as H
 <img src={require('@site/static/img/media/image381.png').default} alt="Viewing/adding planning unit categories" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 234: Viewing/adding planning unit categories</p>
 
-#### Alternate Reporting Unit
+**Alternate Reporting Unit**
 
 See [Alternate Reporting Units](07-supply-planning-module-program-data.md#a4-alternate-reporting-units) for more information.
 
-#### Procurement Unit
+**Procurement Unit**
 
 An item-level description of the "planning unit" including supplier/manufacturer-specific attributes such as GTIN and order prices, that can be manually added/edited by **Application and Realm Admins** or received automatically through integration and mapping QAT planning units to a procurement agent order management system. Procurement units are specific to each procurement agent. Procurement units are not visible to/editable by country/program-level users.
 
@@ -699,7 +699,7 @@ An item-level description of the "planning unit" including supplier/manufacturer
 </div>
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 235: Add/Update Procurement Unit</p>
 
-#### Tracer Category
+**Tracer Category**
 
 Tracer categories are a second tier, less broad grouping of product types specific to a Realm. **Application Admins and Realm Admins** can add/edit Tracer categories. For example, Adult antiretrovirals are a tracer category belonging to the broader grouping HIV/AIDS Pharmaceuticals (Planning Unit Category).
 
@@ -820,7 +820,7 @@ Technical Area is a key component of a QAT program and specifies the focus of th
 <img src={require('@site/static/img/media/image387.png').default} alt="Update Technical Area" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 240: Update Technical Area</p>
 
-### k. Procurement Agent
+**k. Procurement Agent**
 
 A Procurement Agent selects the vendors, establishes payment terms, strategic vetting, selection, the negotiation of contracts and actual purchasing of goods that are shipped to a program. Procurement Agents are generally hired by the agency funding a particular shipment (a "Funding Source" in QAT) and identified by the Program-level user when planning a shipment. Procurement Agents are managed by **Application Level Admins** and **Realm Level Admins**.
 
@@ -917,7 +917,7 @@ Note: If the procurement agent's catalog is integrated with QAT, the procurement
 <img src={require('@site/static/img/media/image390.png').default} alt="Map Procurement Agent Procurement Unit" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 243: Map Procurement Agent Procurement Unit</p>
 
-### l. Procurement Agent Type
+**l. Procurement Agent Type**
 
 Procurement agents can be customized per program need; however, in order to maintain standardization through master data, QAT includes an "procurement agent type" that can be managed by a realm administrator.
 
@@ -965,7 +965,7 @@ This screen enables realm admins to add or edit forecast methods which can be us
 2. Click on the blue "+Add Row" button.
 3. Enter details and click **Submit**.
 
-## D. Setting Up a New Program
+**D. Setting Up a New Program**
 
 A Realm or Application administrator can create a new program when required. Each program must consist of a country, technical area (can be 1 or more), region(s) and organization. Once the program is setup in QAT, program admins will have the ability to update certain program settings. Information on updating these settings can be found in the [Program Information](./07-supply-planning-module-program-data.md#a1-program-information) section.
 
@@ -1012,7 +1012,7 @@ To set up a new **Forecasting Program** follow these steps:
 <img src={require('@site/static/img/media/image399.png').default} alt="Forecasting Module Setup Program Screen" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 248: Forecasting Module Setup Program Screen</p>
 
-## E. Resetting the QAT Problem List
+**E. Resetting the QAT Problem List**
 
 Realm administrators have the ability to reset the QAT Problem List for all programs, regardless of version type or status. The programs can be reset in bulk or individually by program. Resetting the QAT Problem List for a program will revert all problems with an “addressed” status to “open.” This automatically happens when a supply plan is Final-Approved by a supply plan reviewer, but does not automatically happen for any other version types or statuses. Resetting the QAT Problem List can be useful at the end of a supply plan submission period for programs that were submitted as Final, not Approved, but all problems should be reopened for review for the next submission period.
 

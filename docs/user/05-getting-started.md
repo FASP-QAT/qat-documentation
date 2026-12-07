@@ -235,6 +235,8 @@ To return to the Dashboard screen, the user can either click the home icon in th
 
 ![Home icon](/img/media/image42.png) Or ![QAT logo](/img/media/image43.png)
 
+### 1. Top Ribbon
+
 **Top Ribbon for Supply Planning Module**
 ![Top Ribbon for Supply Planning Module](/img/media/image44.png)
 
@@ -254,7 +256,7 @@ To return to the Dashboard screen, the user can either click the home icon in th
 | ![ERP Notification](/img/media/image53.png) | Directs the user to the ERP Shipment Notification page. This page will inform users if there are any important updates that need to be reviewed for a linked ERP shipment. For more information on these notifications and which will be flagged, refer to ERP Shipment Linking. Note: this icon is only available in the QAT Supply Planning Module. |
 | ![Guidance](/img/media/image54.png) | Opens a Show Guidance webpage on an Introduction to QAT Forecasting. This document provides a high-level overview on the QAT forecasting process flow. Note: This icon is only available in the QAT Forecasting Module. |
 
-**Sidebar Menu:**
+### 2. Sidebar Menu
 
 The sidebar menu is where the user can navigate to the different screens within QAT. The options available in the sidebar will vary based on the access according to the role assigned to the user. Within the sidebar there are menu items. Clicking into one of those items will expand to show a list of sub menu items. As the user selects different items from the menu, the respective data will be displayed in QAT.
 
@@ -291,6 +293,8 @@ The following buttons are frequently found on the different QAT screens:
 
 | Buttons | Action |
 | :---: | :--- |
+### 3. Common Buttons
+
 | ![Submit button](/img/media/image63.png) | Submits and makes changes. |
 | ![Cancel button](/img/media/image64.png) | Cancels the unsubmitted changes. |
 | ![Reset button](/img/media/image65.png) | Reverts unsubmitted data back to previous format. |
@@ -323,3 +327,16 @@ Once logged into QAT, the user may change the display language by clicking on th
 
 _In Tool Language Change_
 
+## F. Products in QAT
+
+### 1. Forecasting Units
+
+The smallest unit of measure used in QAT when forecasting demand (for example tablets, tests, or vials). Forecasting Units are always smaller than or equal to Planning Units.
+
+### 2. Planning Units
+
+A standardized product unit (such as a bottle of 30 tablets or a kit of 25 tests) used for supply planning, procurement, and inventory management in QAT.
+
+### 3. Equivalency Units
+
+A standardized unit that converts different product strengths or pack sizes into a common measure for comparison and aggregation in quantification.

@@ -178,6 +178,46 @@ The following sections will cover how to update existing shipments and create ne
 **Reminder**: Tool tips are provided to help guide where to update specific parameters. These provide clarity into what users need to update.
 
 
+#### a. Suggested Shipments
+
+**Rules for Suggested Shipments:**
+
+<u>For Plan by MOS:</u>
+
+1. Is the planning unit understocked (MOS&lt;Min) for 3 straight months?
+   a. If yes, suggested shipment will bring the current month’s stock level to **maximum**.
+   b. If no, no suggested shipment.
+2. If the planning unit is stocked out, QAT will always suggest a shipment.
+   a. If both of the next 2 months are &lt;Min, the suggested shipment will bring the current month’s stock level to **maximum**.
+   b. If 1 of the next 2 months is &gt;Min, the suggested shipment will bring the current month’s stock level to **minimum**.
+3. If AMC = 0 or N/A, there will not be a suggested shipment for that month.
+
+<u>For Plan by Quantity:</u>
+
+Where Month N is the month QAT is calculating for, and X = Distribution Lead Time
+1. If AMC = 0 or N/A for Month N, no suggested shipment
+2. If Month N is stocked out (Ending balance = 0), QAT will always suggest a shipment
+   a. If both of next 2 months (N+1, N+2) are &lt; min qty, suggested shipment is the quantity that would bring month N to **maximum qty.**
+   b. If one or both of the next 2 months (N+1 or N+2) is &gt; min qty, suggested shipment is the quantity that would bring month N to **minimum qty.**
+3. Is product understocked (ending balance &lt; Min qty) for 3 straight months (Month N, N+1, N+2)?
+   a. If yes, suggested shipment is the quantity that would bring Month N to **maximum qty.**
+   b. If no, no suggested shipment
+
+*QAT puts the suggested quantity in Month N-X. In other words, X months before Month N, where X is the distribution lead time.*
+
+**To Manually Create a New Shipment:**
+1. Click on the cell representing the month the shipment should be added to. Clicking on the '+Shipments' row will open up a tab with all shipments for that month regardless of status. Clicking on one of the status rows will open up a tab showing only shipments for that month with that status. Either option will work for adding a new shipment.
+2. The Shipment Details pop-up will appear. To add a new row, click on the '+ Add Row' button or right click on any row and select 'Add new shipment' Double click to activate any dropdowns. Change to the desired status, quantity, and complete the required fields indicated by an asterisk. Scroll to the right to see all fields.
+3. To create multiple new shipments, right click on any row and select “Add new shipment” or click the “+ Add Row” button.
+   a. Be mindful of tool tip icons to help guide which specific parameters need to be updated.
+
+![Shipment Parameters Tooltip Crop](/img/media/image180.png)
+
+![Manual Shipment Table Entry](/img/media/image179.png)
+
+4. Click “Submit” to save the changes and return to the main supply planning screen, where changes will be reflected (**Note**: The Submit button will not appear if all required fields are not filled.)
+
+
 #### b. Recalculate Button
 For planned shipments in the future, QAT will suggest a revised shipment quantity as an early warning to avoid going below minimum stock levels. Just like suggested shipments (see [Creating a New Shipment](#c2-creating-a-new-shipment)), QAT will only provide the recalculate button if the shipment falls in a month that is below min followed by at least two months that also below minimum stock level. The quantity recommended by the recalculate button will follow the same logic as the QAT suggested shipments (see **Rules for Suggested Shipments below**).
 
@@ -217,43 +257,6 @@ To **Convert a Suggested Shipment** into a planned shipment:
 
 3. Click “Submit” to save the changes and return to the main supply planning screen, where changes will be reflected (**Note**: The Submit button will not appear if all required fields are not filled)
 
-
-**Rules for Suggested Shipments:**
-
-<u>For Plan by MOS:</u>
-
-1. Is the planning unit understocked (MOS&lt;Min) for 3 straight months?
-   a. If yes, suggested shipment will bring the current month’s stock level to **maximum**.
-   b. If no, no suggested shipment.
-2. If the planning unit is stocked out, QAT will always suggest a shipment.
-   a. If both of the next 2 months are &lt;Min, the suggested shipment will bring the current month’s stock level to **maximum**.
-   b. If 1 of the next 2 months is &gt;Min, the suggested shipment will bring the current month’s stock level to **minimum**.
-3. If AMC = 0 or N/A, there will not be a suggested shipment for that month.
-
-<u>For Plan by Quantity:</u>
-
-Where Month N is the month QAT is calculating for, and X = Distribution Lead Time
-1. If AMC = 0 or N/A for Month N, no suggested shipment
-2. If Month N is stocked out (Ending balance = 0), QAT will always suggest a shipment
-   a. If both of next 2 months (N+1, N+2) are &lt; min qty, suggested shipment is the quantity that would bring month N to **maximum qty.**
-   b. If one or both of the next 2 months (N+1 or N+2) is &gt; min qty, suggested shipment is the quantity that would bring month N to **minimum qty.**
-3. Is product understocked (ending balance &lt; Min qty) for 3 straight months (Month N, N+1, N+2)?
-   a. If yes, suggested shipment is the quantity that would bring Month N to **maximum qty.**
-   b. If no, no suggested shipment
-
-*QAT puts the suggested quantity in Month N-X. In other words, X months before Month N, where X is the distribution lead time.*
-
-**To Manually Create a New Shipment:**
-1. Click on the cell representing the month the shipment should be added to. Clicking on the '+Shipments' row will open up a tab with all shipments for that month regardless of status. Clicking on one of the status rows will open up a tab showing only shipments for that month with that status. Either option will work for adding a new shipment.
-2. The Shipment Details pop-up will appear. To add a new row, click on the '+ Add Row' button or right click on any row and select 'Add new shipment' Double click to activate any dropdowns. Change to the desired status, quantity, and complete the required fields indicated by an asterisk. Scroll to the right to see all fields.
-3. To create multiple new shipments, right click on any row and select “Add new shipment” or click the “+ Add Row” button.
-   a. Be mindful of tool tip icons to help guide which specific parameters need to be updated.
-
-![Shipment Parameters Tooltip Crop](/img/media/image180.png)
-
-![Manual Shipment Table Entry](/img/media/image179.png)
-
-4. Click “Submit” to save the changes and return to the main supply planning screen, where changes will be reflected (**Note**: The Submit button will not appear if all required fields are not filled.)
 
 ### 4. Inventory/Adjustments
 
@@ -571,6 +574,8 @@ QAT Problems can be subdivided into four main categories: Data Quality, Procurem
 
    ![QAT Problem List Recalculate/Refresh](/img/media/image201.png)
    *FQAT Problem List Recalculate/Refresh*
+
+### 4. Addressing Problems
 
 2. **Addressing a problem with a comment:** If a problem that has been flagged in the QAT Problem List cannot be fixed and made 'In-compliance' through data entry as recommended in the "Suggestion" column, a user can provide a comment and manually change the status to "Addressed." For example, a planning unit may be overstock/understocked and the suggestion to "re-evaluate supply plan to meet the min/max parameters" is presented. If a user is unable to fix this problem via data entry, they will need to address the problem:
    <ol style={{listStyleType: 'lower-alpha'}}>

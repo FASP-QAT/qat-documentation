@@ -9,7 +9,9 @@ sidebar_position: 3
 
 ## A. Helpdesk
 
-### 1. Add/Update User & Master Data
+### 1. Add/Update User
+
+### 2. Add/Update Master Data
 When a user needs to either add or update a user or master data for any reason, they may do so by taking out a helpdesk ticket. Before requesting any additions or changes to the master data in QAT, the user should first check the realm-level master data (Realm Level Masters >> Product) and the Program Catalog Report to make sure the information does not already exist. For more information on how to access and use master data, please see [Program Management](06-managing-programs-and-versions.md#working-with-program-data) and [Realm Masters](13-annex-1-application-realm-administrator-manual.md#realm-masters). For information on how to access the Program Catalog, please see [Program Catalog](13-annex-1-application-realm-administrator-manual.md#product). To access the QAT Helpdesk:
 
 1. Users can access the QAT Helpdesk from two different locations in QAT:
@@ -165,3 +167,102 @@ This message appears for two reasons: 1) Unstable internet, or 2) Restricted int
    - [api.quantificationanalytics.org/#](https://api.quantificationanalytics.org/#)
    - [www.quantificationanalytics.org/#](https://www.quantificationanalytics.org/#)
 
+## G. Navigation
+
+**Basic Navigation**
+
+Once logged into QAT, the below screen will appear:
+
+![Supply Planning Module Home Screen](/img/media/image39.png)
+
+_Supply Planning Module Home Screen_
+
+![Forecasting Module Home Screen](/img/media/image40.png)
+
+_Forecasting Module Home Screen_
+
+In the main area of the home page will be an application dashboard. The Supply Planning Module has an enhanced dashboard with visualizations and analytics regarding downloaded and server-based programs a user has access to. For specific information on the Supply Planning Module dashboard, see [QAT Dashboard](#l-qat-dashboard). 
+
+For the Forecasting Module, the number of tiles, and types of tiles will depend on the access according to the role assigned to the user. Users will see one tile for program they've downloaded (i.e. When in the forecasting module, users will see one tile for every forecasting program they've loaded). By clicking on the down arrow on the Forecasting program tile, a user can 1) Delete the program from your local computer, 2) Proceed to the Version Settings for the program, 3) Proceed to the list of Forecasting Trees, or 4) Proceed to the Consumption Data Entry & Adjustment screen.
+
+![Forecasting Module Program Tile](/img/media/image41.png)
+
+_Forecasting Module Program Tile_
+
+In addition to the application dashboard, the screen consists of the top ribbon and a menu sidebar on the left-hand side. All the functions available in the ribbon and sidebar will be accessible to the user throughout the tool no matter which screen they are viewing.
+
+To return to the Dashboard screen, the user can either click the home icon in the top ribbon or the QAT logo in the top left corner of the screen.
+
+![Home icon](/img/media/image42.png) Or ![QAT logo](/img/media/image43.png)
+
+### 1. Top Ribbon
+
+**Top Ribbon for Supply Planning Module**
+![Top Ribbon for Supply Planning Module](/img/media/image44.png)
+
+**Top Ribbon for Forecasting Module**
+![Top Ribbon for Forecasting Module](/img/media/image45.png)
+
+| Screenshot | Function |
+| :---: | :--- |
+| ![Logout](/img/media/image46.png) | Logs user out of QAT. |
+| ![Profile](/img/media/image47.png) | The profile icon is green when working online and red while working offline. When the user click on the icon, they are able to:<ul><li>View the username and associated role(s) assigned to them</li><li>Change their preferred language</li><li>Change their password</li><li>Go offline/online</li><li>Change to dark/light theme mode</li><li>Show decimals in the Supply Planning screens</li></ul> |
+| ![Home](/img/media/image42.png) | Returns user to the dashboard/home screen. |
+| ![Download Manual](/img/media/image48.png) | Downloads the QAT user manual to the user's computer. The file can be found in the **Downloads** folder on the user's computer. |
+| ![Refresh](/img/media/image49.png) | Refreshes the current page a user is working on. |
+| ![Upload Alert](/img/media/image50.png) | Informs the user when a program stored on the local server has non-uploaded changes and should upload that program to the server. If the icon is blue, there are no programs non-uploaded. If the icon is red, there are program(s) that should be uploaded to the server. The number in the red box indicates the number of programs that should be uploaded. |
+| ![Version Alert](/img/media/image51.png) | Informs the user when there is a newer version on the server for of one of their locally downloaded programs. If the icon is blue, the user has the most up to date version of all downloaded programs. If the icon is red, there are program(s) that are outdated compared to the server. The number in the red box indicates the number of programs that have outdated versions. |
+| ![Helpdesk](/img/media/image52.png) | Opens up the QAT Helpdesk where users can create tickets to add/update master data, propose change requests and report a bug. The number in the red box indicates thet number of open tickets a user has. For more information on the helpdesk, refer to QAT Helpdesk and Tickets. |
+| ![ERP Notification](/img/media/image53.png) | Directs the user to the ERP Shipment Notification page. This page will inform users if there are any important updates that need to be reviewed for a linked ERP shipment. For more information on these notifications and which will be flagged, refer to ERP Shipment Linking. Note: this icon is only available in the QAT Supply Planning Module. |
+| ![Guidance](/img/media/image54.png) | Opens a Show Guidance webpage on an Introduction to QAT Forecasting. This document provides a high-level overview on the QAT forecasting process flow. Note: This icon is only available in the QAT Forecasting Module. |
+
+### 2. Sidebar Menu
+
+The sidebar menu is where the user can navigate to the different screens within QAT. The options available in the sidebar will vary based on the access according to the role assigned to the user. Within the sidebar there are menu items. Clicking into one of those items will expand to show a list of sub menu items. As the user selects different items from the menu, the respective data will be displayed in QAT.
+
+Within the sidebar menu, you will find the following menu items:
+
+- **Supply Planning Module**
+  - **Master Data Sync** - Clicking on this button will sync the updated master data to your local version. This function is done automatically when logging into QAT, but this button provides the user to do so without logging out and logging back in.
+  - **Application Masters** (only available to Application and Realm Admins) – view/add/edit application-level data.
+  - **Realm Level Masters** – view/add/edit realm level data.
+  - **Program Management** – view/add/edit program level data. Download/Upload/Delete/Import/Export programs. Conduct supply plan reviews.
+  - **Supply Plan Data** – Add/Edit supply plan data.
+  - **Supply Planning** – View/edit supply plan. Scenario Plan.
+  - **Reports** – View Reports. Edit QAT Problem List.
+- **Forecasting Module**
+  - **Master Data Sync** - Clicking on this button will sync the updated master data to your local version. This function is done automatically when logging into QAT, but this button provides the user to do so without logging out and logging back in.
+  - **Application Masters** (only available to Application and Realm Admins) – view/add/edit application-level data.
+  - **Realm Level Masters** – view/add/edit realm level data.
+  - **Program Management** – view/add/edit program level data. Download/Upload/Delete/Import/Export programs.
+  - **Consumption-Based Forecasts** – Import/add/adjust and extrapolate consumption data.
+  - **Tree Forecasts** – Build and manage forecast tree. View modeling and product validations.
+  - **Forecast Analysis Outputs** – Compare & select final forecasts. View other output reports.
+
+| Screenshot | Function |
+| :---: | :--- |
+| ![Hamburger icon](/img/media/image58.png) | Completely collapses the sidebar menu to create more space on the screen. Clicking the icon once will make the menu disappear. Clicking it again will make it re-appear. |
+| ![Left arrow icon](/img/media/image59.png) | Minimizes the sidebar menu while not making it completely disappear. Creates some more space on the screen. |
+| ![Right arrow icon](/img/media/image60.png) | Shown when sidebar menu is minimized. Click to expand and show the full sidebar menu. Also used to expand and show sub menu items under menu items. |
+| ![Down arrow icon](/img/media/image61.png) | Shown when sub menu items are displayed. Click to collapse sub menu items. |
+| ![Module toggle buttons](/img/media/image62.png) | Buttons that allow users to toggle between the Forecasting and Supply Planning Module in QAT, if their user access allows. |
+
+**Buttons Found Throughout QAT**
+
+The following buttons are frequently found on the different QAT screens:
+
+| Buttons | Action |
+| :---: | :--- |
+### 3. Common Buttons
+
+| ![Submit button](/img/media/image63.png) | Submits and makes changes. |
+| ![Cancel button](/img/media/image64.png) | Cancels the unsubmitted changes. |
+| ![Reset button](/img/media/image65.png) | Reverts unsubmitted data back to previous format. |
+| ![Plus icon button](/img/media/image66.png) | Adds a new record to the database. |
+| ![Update](/img/media/image67.png) | Updates records. |
+| ![Search](/img/media/image68.png) | Helps users to search the desired information. Searches all fields in the table displayed. |
+| ![Clear](/img/media/image69.png) | Allows a user to clear search fields. |
+| ![Red asterisk](/img/media/image70.png) | Indicates mandatory data entry fields. |
+| ![Show Formulae](/img/media/image71.png) | Displays explanations/definitions and formulas on commonly used terms in the specified window/report. |
+| ![Show Guidance](/img/media/image72.png) | Provides high-level guidance on how to best use the current page. |
+| ![PDF, CSV, Word](/img/media/image73.png) | Exports report PDF, CSV or Word (options depend on the screen). |

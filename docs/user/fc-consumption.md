@@ -55,6 +55,8 @@ There are two ways a user can add actual consumption data to their program:
 
 7. Click “Import.”
 
+### 1. Inputting Data
+
 **Steps for Inputting Actual Consumption Data Manually**
 1. Navigate to the "Consumption-Based Forecast" -> "Data Entry and Adjustments" screen.
 2. Select the forecast program and the desired review period. By default, QAT pre-selects a date range of 36 months prior to the start of the forecasting period. A non-editable table and all products related to this forecast program are displayed, along with their adjusted consumption data if you have previously entered that data; otherwise, you will see <span style={{ backgroundColor: '#FFFF00' }}>yellow cells</span> indicating that no consumption data has been entered. By default, the products and consumption are shown in planning units. The user can also expand each row of the table to display the consumption by region, if managing a multi-region program.
@@ -101,7 +103,11 @@ There are two ways a user can add actual consumption data to their program:
 
 **Purpose:** Enable users to prepare historical consumption data before moving on to the 'Extrapolation' screen. Historical actual consumption can be quantities sold, quantities dispensed to user, or quantities issued by storage facilities. On this screen, users can adjust historical consumption data that has been either manually entered on this screen or that has been imported from a QAT supply plan program (if you desire to import, please proceed first to the 'Import from QAT Supply Plan' screen).
 
+
+
 **Using this screen:**
+
+### 2. Adjusting Data
 1. There are three ways to adjust the data:
 
    a. **Adjust for under-reporting:** The default value is 100% reporting every month. The user can change this to the correct value. QAT will calculate the adjusted consumption due to underreporting. The calculation assumes that facilities that did not report any consumption had the same consumption rate as the ones that did.
@@ -143,7 +149,11 @@ There are two ways a user can add actual consumption data to their program:
 
 **Purpose:** Enable users to create a forecast by identifying trends and seasons from historical time series data entered by the user in the ‘Data Entry and Adjustment’ screen. Several statistical extrapolation options are available and will be described below. Extrapolations from consumption data are made on a planning unit-by-planning unit basis.
 
+
+
 **Using this screen:**
+
+### 2. Adjusting Data
 
 **1) Getting started on extrapolation:**
 
@@ -155,7 +165,7 @@ There are two ways a user can add actual consumption data to their program:
 
    - Note that changes in this screen are optional – QAT automatically applies the default extrapolation parameters to all planning units after the Adjustments screen has been completed. The user then makes the final forecast selection in the [Compare and Select screen](12-forecasting-module-reports-and-outputs.md#9a-compare-and-select).
 
-**2) Extrapolation methods available in QAT**
+### 1. Extrapolation Methods
 
    Forecast methods in QAT are organized from simple to sophisticated.
 
@@ -224,7 +234,9 @@ There are two ways a user can add actual consumption data to their program:
 
    QAT automatically calculates forecast error metrics using several methods. These include:
 
-   - **MAPE (Mean Absolute Percentage Error):** can be interpreted as the average percentage difference between predictions and their intended targets in the dataset. For example, if MAPE is 15% then your predictions are on average 15% away from the actual values.
+### 2. Forecast Error Metrics
+
+- **MAPE (Mean Absolute Percentage Error):** can be interpreted as the average percentage difference between predictions and their intended targets in the dataset. For example, if MAPE is 15% then your predictions are on average 15% away from the actual values.
 
      - MAPE = [(1/No. of Observations) * ∑ (|(actual – forecast)|/actual)] x 100
 
@@ -240,7 +252,7 @@ There are two ways a user can add actual consumption data to their program:
 
      - MSE = ∑ n [(actual – forecast)2] / No. of Observations)
 
-   - **R2 (the squared correlation between the dependent variable and the fitted values):** R2 = 1 – [sum squared regression (SSR) / total sum of squares (SST)], where the sum squared of the residuals for the regression (SSR) is the sum of its residuals squared, and the total sum of squares (SST) is the sum of the distance the data is away from the mean, all squared. The R2 value is always a number between 0 and 1. R2 is a measure the fit of a regression line to a series of historical observations with values closer to 1 indicating a stronger correspondence between the actual and predicted (regression model) values. It is not a measure of error and should not be used by itself to assess the fitness of a prediction, but in combination with other error metrics and the user’s knowledge of the program.
+ - **R2 (the squared correlation between the dependent variable and the fitted values):** R2 = 1 – [sum squared regression (SSR) / total sum of squares (SST)], where the sum squared of the residuals for the regression (SSR) is the sum of its residuals squared, and the total sum of squares (SST) is the sum of the distance the data is away from the mean, all squared. The R2 value is always a number between 0 and 1. R2 is a measure the fit of a regression line to a series of historical observations with values closer to 1 indicating a stronger correspondence between the actual and predicted (regression model) values. It is not a measure of error and should not be used by itself to assess the fitness of a prediction, but in combination with other error metrics and the user’s knowledge of the program.
 
      - R2 = 1 – [sum squared regression (SSR) / total sum of squares (SST)]
 
@@ -251,7 +263,7 @@ There are two ways a user can add actual consumption data to their program:
 <hr />
 <p style={{ fontSize: '0.85em' }}><sup>1</sup> <a href="https://stephenallwright.com/mse-vs-mae/" target="_blank">https://stephenallwright.com/mse-vs-mae/</a>; <a href="https://www.obviously.ai/post/introducing-wape" target="_blank">https://www.obviously.ai/post/introducing-wape</a></p>
 
-**5) Optimization of TES and ARIMA forecast parameters**
+### 3. Optimization
 
   <div style={{ margin: '20px 0' }}>
   <img src={require('@site/static/img/media/image249.png').default} alt="Figure 165: Optimize TES & ARIMA Link" style={{ width: '100%' }} />
@@ -277,7 +289,7 @@ Whichever of the 24 combinations for a given product produces the ARIMA result w
 
 **Note:** **Statistics are not magic. The underlying assumption for all these methods of extrapolation are that trends and patterns in the historical data will continue into the future. Therefore, low error metrics do not necessarily guarantee a better forecast.**
 
-**6) Bulk Extrapolation**
+### 4. Bulk Extrapolation
 
   <div style={{ margin: '20px 0' }}>
   <img src={require('@site/static/img/media/image251.png').default} alt="Figure 167: Bulk Extrapolation Link" style={{ width: '100%' }} />

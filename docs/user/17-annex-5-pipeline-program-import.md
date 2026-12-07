@@ -9,7 +9,7 @@ sidebar_position: 17
 
 In certain cases, users will be granted a special set of credentials that can import PipeLine databases if they desire to set up their program this way (see Setting up a new program in Annex 1).
 
-## Step 1: Convert the .accdb file into a JSON file:
+**Step 1: Convert the .accdb file into a JSON file:**
 
 *About the PipeLine Access DB to JSON conversion tool:* Since the QAT system is only able to import program data in JSON format and PipeLine databases are in .accdb format, QAT has a downloadable tool for converting the .accdb file into a JSON file, thus allowing importation into QAT. Once installed, this tool does not require internet access to run. Also, this tool allows the user to choose their preferred language.
 
@@ -62,7 +62,7 @@ In certain cases, users will be granted a special set of credentials that can im
 
 </div>
 
-## Step 2: Upload the JSON file into QAT:
+**Step 2: Upload the JSON file into QAT:**
 
 11. In QAT go to "Program Management" > "PipeLine Program Import" menu item.
 12. Click on the "Add" button, and a new screen will be opened. Browse to find the converted JSON file (from Step 1) from the local machine. Click on "Submit".
@@ -79,7 +79,7 @@ Note: While doing the program setup the QAT user can select multiple technical a
 
 </div>
 
-## Step 3: Configure data for import into QAT
+**Step 3: Configure data for import into QAT**
 
 After importing PipeLine data, the user will navigate through a series of screens where there will be prompts to enter data. After editing data on one screen, the user should click "Next" to move to the following data entry screen. If needed, navigate to previous screens by clicking "Back". The user should navigate through the following screens: Program Info, Planning Units, Data Source, Funding Source, Procurement Agent, Consumption, Inventory, and Shipments.
 
@@ -101,7 +101,7 @@ Each of these major screens have sub-screens where users need to enter data and 
 
 </div>
 
-## After the file is successfully imported to QAT:
+**After the file is successfully imported to QAT:**
 
 1. The users can go to "Program Management".
 2. Click on the "Programs" menu item.

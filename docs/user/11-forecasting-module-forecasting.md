@@ -215,6 +215,8 @@ Node Attributes:
   <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 171: Simple Forecasting Tree Example</p>
   </div>
 
+#### a. Basics
+
 Forecasting trees are built from the top-down using different types of [nodes](#a-node-types--functions). Each forecast tree must start with either an Aggregation node or a Number node, and include one or more Planning Unit nodes. Planning Unit nodes must be the child of a Forecasting Unit node. Thus, a user must have at least three levels of nodes (Aggregation/Number node, Forecasting Unit node, and Planning Unit node) to produce a forecast output.
 
 ****Steps for Building a Manual Tree:****
@@ -293,7 +295,6 @@ Forecasting trees are built from the top-down using different types of [nodes](#
   <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 172: Accessing and Using Tree Table Screen</p>
   </div>
 
-### 3. Changes Over Time
 
 While the tree structure stays constant throughout time, node percentages and values can change over time. Use the date dropdown to view the tree at any month. The three functionalities below are available in each node and allow the user to control how nodes change over time:
 
@@ -302,6 +303,10 @@ While the tree structure stays constant throughout time, node percentages and va
 - <img src={require('@site/static/img/media/image264.png').default} alt="Extrapolation" style={{ width: '16px', verticalAlign: 'middle', marginRight: '4px' }} /> **Extrapolation:** Allows users to use historical data to extrapolate future change.
 
 For more information and specific examples of changes over time, see [Modeling/Transfers](#d-modelingtransfers).
+
+#### b. Copy/Move/Reorder
+
+#### c. Tree Table
 
 #### d. Scenarios
 
@@ -338,12 +343,16 @@ For more information and specific examples of changes over time, see [Modeling/T
 - By default, only active scenarios are shown. To view inactive scenarios, click the <img src={require('@site/static/img/media/image277.png').default} alt="gear" style={{ width: '16px', verticalAlign: 'middle' }} /> icon next to the scenario dropdown, followed by “Show Inactive”
 - Users can choose different tree-scenario combinations for each Planning Unit in the [Compare and Select](12-forecasting-module-reports-and-outputs.md#9a-compare-and-select) screen.
 
+### 3. Changes Over Time
+
 #### a. Modeling
 
 **Purpose:** If a node changes over time, a user can utilize the Modeling/Transfer tab to model growth/loss within a single node or a transfer from one node to another. Note that this functionality is only available for Number (#) Nodes and Percentage (%) Nodes (including Forecasting Units and Planning Units). User can still use the tab to view monthly data for Aggregation and Funnel nodes.
 
 **Using this tab:**
 Users can manually enter any desired changes over time (growth/loss/transfer) in the top table, or they can utilize the Modeling Calculator for calculating the monthly rate of change (see ‘Modeling Calculator’ section below for more information). Each entry must be added as separate rows per change in the top table (ie. a node cannot grow and transfer in one data entry row – these must be two separate rows).
+
+#### b. Transfers
 
 - **Rules for Transfer Nodes:**
   - Number nodes can only transfer to other number nodes and must belong to the same level.
@@ -708,6 +717,8 @@ If user enters **Target Change (#):**
   - For example, if the product usage will begin 2 months after the parent node dates, enter “2” in this field.
   - This field can also be used where the product switches over time – for example, if forecasting units A, B, and C are used in secession for two months at a time, you can set up your tree with Forecasting Unit A (discrete for 2 months, lag=0), Forecasting Unit B (discrete for 2 months, lag=2), Forecasting Unit C (discrete for 2 months, lag = 4).
 
+#### a. Discrete Product Usage
+
 - **Discrete product usage over a longer period of time? (first month forecasting vs. forecasting month-by-month):** QAT has the option to calculate discrete product usage in forecasting unit nodes in two ways:
 
   - by frontloading the discrete quantity consumed per patient in month 1 (choose "Calculate" = "All in the First Month") or
@@ -906,6 +917,8 @@ o There are 10 patients that require 1 bottle for treatment over the course of 6
   Total Forecasted (Month-by-Month) = 810 Bottles
 </p>
 
+#### b. Target Calculator
+
 - **Desire a specific value for number of Planning Units per patient?** A user can specify a specific value for number of Planning Units per unit* (discrete) or per unit* per month (continuous) by choosing “No” for “Use QAT's Autocalculation for # of Planning Units?” Unless overridden by a user, QAT will utilize the auto-calculation by default. (* In this case, unit could be patient, test, client, etc)
 
   - **Discrete Example:** If every 1 vial of bupivacaine is supposed to be used every 5 procedures, then the number of forecasting units / procedures is 0.2 vials. With a planning unit of 5 vials, QAT calculates that 0.2/5 = 0.04 planning units are used per procedure. However, a user can toggle the radio button to “No” and choose to override this with knowledge of actual usage rates and enter 0.05 planning units. Always add a note when you override QAT’s calculation.
@@ -921,6 +934,8 @@ o There are 10 patients that require 1 bottle for treatment over the course of 6
     </div>
 
 - **Repeating Forecasting usages?** If multiple Forecasting Unit nodes share the same settings, consider using the [Usage Template screen](#c-usage-templates) to save your common usages, and then using the “Copy from Template” field to populate the fields in the forecasting unit nodes.
+#### c. Funnel Nodes
+
 - **Aggregate node values for further calculation? (Funnel Nodes):** In some cases, users may want to link the value of one node to another node, or aggregate multiple nodes into one node before adding additional nodes below. ¶¶Please note this feature is different than linking nodes via modeling/transfer, which is for linking changes in one node to changes in another node, rather than aggregation. This is also different from using aggregation nodes, which aggregate only upwards, and don't allow further calculation¶¶
 
 **Use cases:**

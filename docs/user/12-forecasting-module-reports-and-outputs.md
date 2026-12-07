@@ -86,7 +86,7 @@ sidebar_position: 12
 
 * **National View:** Use this view to see your forecast at a national level and evaluate your [procurement surplus or gaps](#c2-national-view).
 
-### 1. Regional View
+### 1. Selected Forecasts
 
 1. Utilize the dropdowns at the top of the screen to select the Program and Version
 
@@ -99,7 +99,7 @@ sidebar_position: 12
 <img src={require('@site/static/img/media/image323.png').default} alt="Forecast Summary - Regional View" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 190 Forecast Summary - Regional View</p>
 
-### 2. National View
+### 2. Procurement Surplus/Gap
 
 <img src={require('@site/static/img/media/image324.png').default} alt="Forecast Summary - National View" style={{ width: '100%', marginBottom: '15px' }} />
 <p style={{ fontSize: '0.85em', fontStyle: 'italic', marginTop: '8px', textAlign: 'center' }}>Figure 191 forecast Summary - National View</p>

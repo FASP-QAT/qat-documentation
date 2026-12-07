@@ -319,7 +319,7 @@ This document outlines the key formulas and business rules that underpin the Qua
 
 ### 3. Reports
 
-### 1. WAPE (Weighted Absolute Percentage Error):
+**1. WAPE (Weighted Absolute Percentage Error):**
 WAPE (Weighted Absolute Percentage Error) is being used to calculate forecast error. This calculation is used in forecast error reports which helps supply plan owners to review forecast error in order to monitor the strength for their forecast. The WAPE formula is using the previous 3-12 months of data depending on the selection in the ‘Time Window’ dropdown.
 
 WAPE is Dividing the sum of absolute differences by the sum of actual values for a particular time window. Time window can be 3,6,9 or 12.
@@ -328,25 +328,25 @@ WAPE is Dividing the sum of absolute differences by the sum of actual values for
 *WAPE = ((Abs(actual consumption month 1 - forecasted consumption month 1) + Abs(actual consumption month 2 - forecasted consumption month 2) + Abs(actual consumption month 3 - forecasted consumption month 3) + Abs(actual consumption month 4 - forecasted consumption month 4) + Abs(actual consumption month 5 - forecasted consumption month 5) + Abs(actual consumption month 6 - forecasted consumption month 6)) / (Sum of all actual consumption in the last 6 months))*
 *Note: Time window considered as 6 months*
 
-### 2. Shipment Cost:
+**2. Shipment Cost:**
 It is the total cost required to received order at warehouse.
 
 **Formula:**
 *Shipment Total Cost = (Product Cost + Freight Cost) * conversion rate to USD*
 
-### 3. Cost of Inventory:
+**3. Cost of Inventory:**
 This calculation provide us cost of available product.
 
 **Formula:**
 *Cost of Inventory = ending balance * catalog price*
 
-### 4. Average Stock:
+**4. Average Stock:**
 
 **Formula:**
 *Average stock = sum (ending balance for ‘n’ months) / n*
 *Note: “n” is number of months*
 
-### 5. Inventory Turns:
+**5. Inventory Turns:**
 It is the ratio of consumption versus average stock. User can select to view the table in two ways: by country or by PU category. Can be multi-select for countries or PU category, highest level calculation (aggregation/average from each PU under program or from each program that contains that PU category). Then will calculate the turns for each planning unit under that program.
 
 **Planned Inventory Turns (IT)**
@@ -403,14 +403,14 @@ For example:
 
 *Note: Actual consumption precedes forecasted consumption in calculation if available*
 
-### 6. Procurement Agent Total Lead Time:
+**6. Procurement Agent Total Lead Time:**
 This is the total time required to receive a product in the warehouse since the date when order was planned. It also depends on shipment mode (sea or air). This calculation is used to calculate the expected delivery date so that user can order products before stock out.
 
 **Formula:**
 *Procurement Agent total Lead Time (by Air) = Planned to Submitted Lead Time in months + Submitted to Approved Lead Time in months + Approved to Shipped Lead Time in months + Shipped to Arrived Lead Time in months (by Air) + Arrived to Received Lead Time in months*
 *Procurement Agent total Lead Time (by Sea) = Planned to Submitted Lead Time in months + Submitted to Approved Lead Time in months + Approved to Shipped Lead Time in months + Shipped to Arrived Lead Time in months (by Sea) + Arrived to Received Lead Time in months*
 
-### 7. Expiries Report:
+**7. Expiries Report:**
 This report calculates the expired quantity for each planning unit as well as the linked batch number to show dates of when the expiry occurred. Also included, the total cost of expiry for products that have expired.
 
 **Formula:**
@@ -420,13 +420,13 @@ This report calculates the expired quantity for each planning unit as well as th
 
 ### 1. Tree Forecasts
 
-### 1. Aggregation Node:
+**1. Aggregation Node:**
 Value for the aggregation node for a month is calculated as sum of the values of the children nodes for that same month.
 
 **Formula:**
 *Value of node for a month = Sum (Node values of child nodes)*
 
-### 2. Number Node:
+**2. Number Node:**
 Value for the number node for a month is defined at node.
 
 **Formula:**
@@ -455,7 +455,7 @@ There are three types of modeling/transfer that can be applied:
     *Value of transfer from node for a month = Value defined at the node - Percentage of preceding month value*
     *Value of transfer to node for a month = Value defined at the node + Percentage of preceding month value*
 
-### 3. Percentage Node:
+**3. Percentage Node:**
 Value for the percentage node is calculated as percentage of the parent node value.
 
 **Formula:**
@@ -470,7 +470,7 @@ There is only one type of modeling/transfer that can be applied:
     *Value of transfer from node for a month = (Value defined at the node - Linear % point Value) * Node value of parent / 100*
     *Value of transfer to node for a month = (Value defined at the node + Linear % point Value) * Node value of parent / 100*
 
-### 4. Forecasting Unit Node:
+**4. Forecasting Unit Node:**
 Value for the percentage node is calculated as percentage of the parent node value based on forecasting unit parameters.
 
 **Formula:**
@@ -485,7 +485,7 @@ There is only one type of modeling/transfer that can be applied:
     *Value of transfer from node for a month = (Value defined at the node - Linear % point Value) * Node value of parent / 100*
     *Value of transfer to node for a month = (Value defined at the node + Linear % point Value) * Node value of parent / 100*
 
-### 5. Planning Unit Node:
+**5. Planning Unit Node:**
 Value for the percentage node is calculated as percentage of the parent node value based on planning unit parameters.
 
 **Formula:**
@@ -502,7 +502,7 @@ There is only one type of modeling/transfer that can be applied:
 
 ### 2. Consumption Forecasts
 
-### 1. Interpolate:
+**1. Interpolate:**
 QAT interpolates by finding the nearest values on either side (before or after the blank), calculates the straight line in between them and uses that straight-line formula to calculate the value for the blank(s). Note that QAT will not interpolate for months where actual consumption is zero. QAT will only interpolate if there is at least one data point before and one data point after the blank value(s).
 
 Mathematically:
@@ -512,13 +512,13 @@ Mathematically:
 * The formula for the interpolated line is:
   *y = y₀ + (x - x₀) * (y₁ - y₀) / (x₁ - x₀)*
 
-### 2. Stockout Rate:
+**2. Stockout Rate:**
 Stockout Rate is calculated as percentage of ratio of Stockout rate in days to that of no of days in a month.
 
 **Formula:**
 *Stockout Rate = (Stockout Rate (days) / No of days in month) * 100*
 
-### 3. Adjusted Consumption:
+**3. Adjusted Consumption:**
 Adjusted Consumption is calculated based on Actual Consumption, Reporting Rate, Stockout Rate(days), No of days in month using the below formula.
 
 **Formula:**
@@ -527,7 +527,7 @@ If Actual Consumption is empty then,
 Otherwise,
 *Adjusted Consumption = (Actual Consumption / Reporting Rate / (1 - (Stockout Rate (days) / No of days in month))) * 100*
 
-### 4. Conversion Factor for Data entry and Adjustment Screen:
+**4. Conversion Factor for Data entry and Adjustment Screen:**
 * If the Actual Consumption is in Forecasting Unit then:
   *Conversion Factor = 1 / Planning Unit Conversion Factor*
 * If the Actual Consumption is in Planning Units then:
@@ -535,13 +535,13 @@ Otherwise,
 * If the Actual Consumption is in Other Unit then:
   *Conversion Factor = 1 / Conversion to FU (User Entered)*
 
-### 5. Adjusted Consumption in terms of Planning Unit:
+**5. Adjusted Consumption in terms of Planning Unit:**
 Adjusted Consumption in terms of planning unit is calculated by multiplying Adjusted Consumption with Conversion Factor.
 
 **Formula:**
 *Adjusted Consumption (Planning Unit) = Adjusted Consumption * Conversion Factor*
 
-### 6. Forecast Error (%):
+**6. Forecast Error (%):**
 * **WAPE (Weighted Absolute Percentage Error):**
   WAPE divides the sum of absolute differences by the sum of actual values for a particular time window. Time window is 6 months.
   
@@ -568,7 +568,7 @@ Adjusted Consumption in terms of planning unit is calculated by multiplying Adju
   **Formula:**
   *R² = 1 - [SSR / SST]*
 
-### 7. Import From QAT Supply Plan:
+**7. Import From QAT Supply Plan:**
 * QAT allows users to import actual data from their supply plans into a consumption forecast.
   * First, a user will select a Forecast Program and Date Range for the imported actual consumption.
     * *Note: A toggle is shown if not all unmapped planning units are to be imported. This is useful if there are many planning units, and you only import a selected few. After mapping the selected few planning units, click the toggle “Do not import all unmapped planning units”, which will then automatically select the remaining planning units to not be imported.*
@@ -704,7 +704,7 @@ Using the logic outlined below (testing each condition in sequential order), QAT
 * <span style={{color: '#0070c0', fontWeight: 'bold'}}>Updated on the server version (Server v10) with no conflicts</span> &larr; Condition 3c
 * **Or, a conflict between the <span style={{backgroundColor: '#ffff00'}}>local</span> and <span style={{backgroundColor: '#ffff00'}}>server</span> versions.** &larr; Condition 3d
 
-### a. Condition 1: Newly added data in local version
+**a. Condition 1: Newly added data in local version**
 
 First, QAT checks each data point in the local version (Local v8) to confirm if it is newly added data. If so, data is shown as <span style={{color: '#00b050', fontWeight: 'bold'}}>green</span> in the upload screen.
 
@@ -721,7 +721,7 @@ Below are some examples for this condition:
 6. **Consumption Data and Extrapolation (Forecasting):** QAT checks if the data for this planning unit and region is present in Server v10 based on the presence of the modified date. If the planning unit and region data is not present in Server v10, <span style={{color: '#00b050', fontWeight: 'bold'}}>local v8 is the latest.</span>
 7. **Selected Forecast (Forecasting):** QAT checks if a selected forecast exists for this planning unit and region in Server v10. If no selection is present in Server v10, <span style={{color: '#00b050', fontWeight: 'bold'}}>local v8 is the latest.</span>
 
-### b. Condition 2: Newly added data in server version
+**b. Condition 2: Newly added data in server version**
 
 If Condition 1 fails, QAT checks the latest server version (Server v10) to see if that data was newly added by comparing it with local version (Local v8). QAT does not check previous server version (server v8). If the data is not present on the local version, that means the data was newly added on the latest server version, and there is no conflict with the local version. This data will be added to the newly uploaded version (Server v11) and data is shown as <span style={{color: '#0070c0', fontWeight: 'bold'}}>blue</span> in the upload screen.
 
@@ -736,7 +736,7 @@ Below are some examples for this condition:
 4. **Consumption Data and Extrapolation (Forecasting):** After QAT finds data for a planning unit and region server v10, QAT looks at the same planning unit and region in local v8 looks for a modified date. If the modified date does not exist in the local v8, <span style={{color: '#0070c0', fontWeight: 'bold'}}>server v10 is the latest.</span>
 5. **Selected Forecast (Forecasting):** After QAT finds data for a selected forecasts for a particular planning unit and region in server v10, QAT looks for the same planning unit and region in local v8 looks for a selected forecast. If the selected forecast does not exist in the local v8, <span style={{color: '#0070c0', fontWeight: 'bold'}}>server v10 is the latest.</span>
 
-### c. Condition 3a: Local and latest server are the same
+**c. Condition 3a: Local and latest server are the same**
 
 If the conditions above fail, QAT checks each data point in the local version (Local v8) to see if they are same as the latest (v10) server version. If same, the data is shown un-highlighted in the upload screen.
 
@@ -748,7 +748,7 @@ Below are some examples for this condition:
 1. **Consumption, Inventory, Adjustment, Shipments, QPL, version settings, planning unit settings and selected forecasts:** QAT compares each record in local version (v8) with the latest server versions (v10). For example, for actual consumption record for the month June 22, QAT checks each field (ARU, data source, quantity, days of stock out, etc) to see if the local (v8) and the latest server version (v10) are the same. If they are the same, then no changes have been made since server v8, or they were updated to be the same value.
 2. **Consumption (Forecasting) and Trees:** QAT compares the last modified date for each record in local version (v8) with the last modified date of the latest server version (v10). If they are the same, then no changes have been made since server v8.
 
-### d. Condition 3b: Changes only in local version
+**d. Condition 3b: Changes only in local version**
 
 If the conditions above fail, then QAT compares to see if the previous server version (Server v8) and the latest server version (server v10) are the same. If so, QAT infers that the local version (local v8) was changed and data is shown as <span style={{color: '#00b050', fontWeight: 'bold'}}>green</span> in the upload screen.
 
@@ -763,7 +763,7 @@ Below are some examples for this condition:
    * <span style={{color: '#00b050', fontWeight: 'bold'}}>**b.** Local v8 - last modified date is 20 Sep 2023, 15:15:00</span>
    * **c.** Server v10 - last modified date is 15 Sep 2023, 12:00:00
 
-### e. Condition 3c: Changes only in latest server version
+**e. Condition 3c: Changes only in latest server version**
 
 If the conditions above fail, then QAT compares to see if the previous server version (Server v8) and the local version (local v8) are the same. If so, QAT infers that the latest server version (server v10) was changed and the data is shown as <span style={{color: '#0070c0', fontWeight: 'bold'}}>blue</span> in the upload screen.
 
@@ -778,7 +778,7 @@ Below are some examples for this condition:
    * **b.** Local v8 - last modified date is 15 Sep 2023, 12:00:00
    * <span style={{color: '#0070c0', fontWeight: 'bold'}}>**c.** Server v10 - last modified date is 20 Sep 2023, 15:30:00</span>
 
-### f. Condition 3d: Changes in both local and latest server version (same parameter)
+**f. Condition 3d: Changes in both local and latest server version (same parameter)**
 
 If the conditions above fail, this means that the 3 versions are not matching and there is a conflict. If so, data is highlighted <span style={{backgroundColor: '#ffff00'}}>yellow</span> in the upload screen.
 
@@ -796,7 +796,7 @@ Below are some examples for this condition:
    * <span style={{backgroundColor: '#ffff00'}}>**b.** Local v8 - last modified date is 16 Sep 2023, 13:00:00</span>
    * <span style={{backgroundColor: '#ffff00'}}>**c.** v10 latest server – tree is missing</span>
 
-### g. Condition 4: Changes in both local and latest server version (different parameters)
+**g. Condition 4: Changes in both local and latest server version (different parameters)**
 
 After checking all the conditions, QAT checks to see if any records that have a combination of 3b and 3c, but for different fields. If so, data is highlighted <span style={{backgroundColor: '#ffff00'}}>yellow</span> in the upload screen.
 

@@ -193,7 +193,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 
 ## C. Stock Status Reports
 
-### 1. Stock Status Over Time
+**Stock Status Over Time**
 **Purpose:** to compare one or more products and their inventory-levels across a period time.
 
 - **Accessible to:** Realm Admins, Program Admins, Report Viewers, and Program Users
@@ -203,7 +203,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Stock Status Over Time Report](/img/media/image208.png)
 *Stock Status Over Time Report*
 
-### 2. Stock Status Matrix
+### 1. Stock Status Matrix
 **Purpose:** to provide a quick snapshot of the months of stock across time in an easy-to-read table format.
 
 - **Accessible to:** Realm Admins, Program Admins, Report Viewers and Program Users
@@ -222,7 +222,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Stock Status Snapshot Report](/img/media/image209.png)
 *Stock Status Snapshot Report*
 
-### 3. Stock Status Snapshot
+**Stock Status Snapshot**
 **Purpose:** to give a high-level view of a program’s stock status across planning units at a single point in time (one month).
 
 - **Accessible to:** Realm Admins, Program Admins, Report Viewers, and Program Users
@@ -239,7 +239,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Stock Status Snapshot Report](/img/media/image210.png)
 *Stock Status Snapshot Report*
 
-### 4. Stock Status Snapshot (Global)
+### 2. Stock Status Matrix (Global)
 **Purpose:** to give a high-level view of a program’s stock status across planning units at a single point in time (one month) for multiple programs.
 
 - **Accessible to:** Realm Admins, Program Admins, Program Users, and Report Viewers
@@ -300,7 +300,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 
 ## E. Shipment Reports
 
-### 1. Shipment (Global)
+### 1. Shipments (by Country)
 **Purpose:** to aggregate procurement quantities by funding source, procurement agent, and procurement agent type across all countries and programs.
 
 - **Accessible to:** Realm Admins, Program Admins, Program Users, and Report Viewers
@@ -310,7 +310,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Shipment (Global) Report](/img/media/image219.png)
 *Shipment (Global) Report*
 
-### 2. Shipment Overview
+### 2. Shipments (by Planning Unit)
 **Purpose:** to aggregate procurement quantities by funding source or by procurement agent type across all countries and programs.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins/Users, and Report Viewers</li><li><strong>Navigation:</strong> Reports → Shipment Overview</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>Once navigating to the Shipment Overview screen, Users will see dropdowns in which they must fill out to show specific data. Once selecting certain dropdowns or all, users are shown a graph and a pie chart. The graph that appears first in the Shipments Overview Report depicts the aggregated quantity of shipments across countries and cost (in USD) of the shipments per funding source across planning units. The pie chart shows percentages of Funding Source depending on user selections while also being able to hover over to see the total amount (in USD). Users may also choose to group the data by Procurement Agent Type or Funding Source Type. For a tabular view of the data, the user may find details in the bottom table.</li></ul></li></ul>
@@ -326,7 +326,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Shipment Details Report](/img/media/image221.png)
 *Shipment Details Report*
 
-### 4. Shipment Cost Details
+**Shipment Cost Details**
 **Purpose:** to provide a simple view of all shipments for a program and their total costs.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Shipment Cost Details</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>Can be displayed by funding source, procurement agent, or planning unit.</li></ul></li></ul>
@@ -334,7 +334,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Shipment Cost Details Report](/img/media/image222.png)
 *Shipment Cost Details Report*
 
-### 5. Shipment Cost Overview
+**Shipment Cost Overview**
 **Purpose:** to provide a general view of the total shipment costs per calendar year for a program and planning unit, by funding source.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Shipment Cost Overview</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>This report can be viewed in PDF or Excel (CSV) format</li><li>This report can be based on either the shipment receive date, or the shipment submitted date</li></ul></li></ul>
@@ -342,7 +342,7 @@ Users can utilize the various dropdown parameters at the top of the screen to ge
 ![Shipment Cost Overview Report](/img/media/image223.png)
 *Shipment Cost Overview Report*
 
-### 6. Budget
+### 4. Budget
 **Purpose:** to show the different budgets assigned to a program(s), the amounts allocated to shipments, the amount overspent (if applicable), and estimated amounts remaining. This program dropdown in this report is multi-select since multiple programs can share the same budget.
 
 <ul><li><strong>Accessible to:</strong> Realm Admins, Program Admins, Report Viewers, and Program Users</li><li><strong>Navigation:</strong> Reports → Budget</li><li><strong>Notes:</strong><ul style={{listStyleType: 'circle'}}><li>The graph shows every predefined Budget in a program and whether it is allocated to shipments (planned or ordered) and the remaining amount.</li><li>The tabular view of the graph also provides information on the funding source for each budget, start and end date, and other detailed information.</li></ul></li></ul>

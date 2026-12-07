@@ -140,6 +140,11 @@ const config = {
           },
 
           {
+            href: 'https://www.quantificationanalytics.org/login',
+            label: 'User Login',
+            position: 'right',
+          },
+          {
             href: 'https://github.com/FASP-QAT',
             className: 'header-github-link',
             position: 'right',

@@ -159,7 +159,7 @@ On this screen, users can:
 </table>
 <p style={{ textAlign: 'center', fontStyle: 'italic', fontSize: '0.9em', marginTop: '5px' }}>Table 9: Forecasting Module Planning Unit Settings</p>
 
-## D. Equivalency Units
+**Equivalency Units**
 
 **<u>Purpose:</u>** Enable users manage Equivalency Units. Equivalency Units (EUs) allow users to aggregate data across products that are different, but related. They allow users to group multiple forecasting units for aggregation in the [Reports and Outputs](12-forecasting-module-reports-and-outputs.md).
 

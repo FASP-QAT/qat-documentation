@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # 3. Download/Delete
 
-## A. Working with Program Data
+**Working with Program Data**
 
 |                      | Online   | Offline |
 | :------------------- | :------- | :------ |
@@ -34,7 +34,7 @@ _Top Ribbon Menu Bar_
 
 </div>
 
-## B. Download/Delete
+**Download/Delete**
 
 - <u>Who?</u> This function is available for **Realm/Program Admins, Program Users and Supply Plan Reviewers.** Not available or needed for **Report Viewers**
 - <u>When?</u> The user must be online to download a program.
