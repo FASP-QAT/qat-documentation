@@ -397,7 +397,11 @@ def translate_markdown():
             for i, ic in enumerate(inline_code):
                 body = body.replace(ic, f'[{{ZXCINLINE{i}ZXC}}]')
 
-            # 4a. Protect Docusaurus heading IDs ({#custom-id})
+            # 4a. Protect Docusaurus heading IDs ({#custom-id}) and MDX comments ({/* ... */})
+            mdx_comments = list(set(re.findall(r'\{/\*[\s\S]*?\*/\}', body)))
+            for i, mc in enumerate(mdx_comments):
+                body = body.replace(mc, f'[{{ZXCMCMT{i}ZXC}}]')
+
             heading_ids = list(set(re.findall(r'\{#[a-zA-Z0-9_-]+\}', body)))
             for i, hid in enumerate(heading_ids):
                 body = body.replace(hid, f'[{{ZXCHID{i}ZXC}}]')
@@ -510,10 +514,14 @@ def translate_markdown():
                 pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*I\s*N\s*L\s*I\s*N\s*E\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
                 translated_body = pattern.sub(lambda m, t=ic: t, translated_body)
 
-            # Restore Docusaurus heading IDs
+            # Restore Docusaurus heading IDs and MDX comments
             for i, hid in enumerate(heading_ids):
                 pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*H\s*I\s*D\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
                 translated_body = pattern.sub(lambda m, t=hid: t, translated_body)
+
+            for i, mc in enumerate(mdx_comments):
+                pattern = re.compile(rf'\[{{\s*Z\s*X\s*C\s*M\s*C\s*M\s*T\s*{i}\s*Z\s*X\s*C\s*}}\]', re.IGNORECASE)
+                translated_body = pattern.sub(lambda m, t=mc: t, translated_body)
                 
             # Restore Code Blocks
             for i, cb in enumerate(code_blocks):
