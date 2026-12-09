@@ -1,10 +1,10 @@
 ---
 id: acronyms
-title: Acronyms & Terms
-sidebar_label: Acronyms & Terms
+title: "1. Acronyms & Terms"
+sidebar_label: "1. Acronyms & Terms"
 sidebar_position: 0
 ---
-# Acronyms & Terms
+# 1. Acronyms & Terms
 
 This page provides definitions for commonly used acronyms and terms within the QAT application and documentation.
 

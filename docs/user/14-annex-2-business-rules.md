@@ -1,11 +1,11 @@
 ---
 id: annex-2-business-rules
-title: "Annex 2: Business Rules"
-sidebar_label: "Annex 2: Business Rules"
+title: "2. Business Rules"
+sidebar_label: "2. Business Rules"
 sidebar_position: 14
 ---
 
-# Annex 2: Business Rules
+# 2. Business Rules
 
 
 This document outlines the key formulas and business rules that underpin the Quantification Analytics Tool (QAT) application.

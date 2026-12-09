@@ -1,11 +1,11 @@
 ---
 id: version-history
-title: "Version History"
-sidebar_label: "Version History"
+title: "VI. Version History"
+sidebar_label: "VI. Version History"
 sidebar_position: 18
 ---
 
-# Version History
+# VI. Version History
 
 | Version | Date | Author/Editor | Notes & Major Changes |
 | :--- | :--- | :--- | :--- |

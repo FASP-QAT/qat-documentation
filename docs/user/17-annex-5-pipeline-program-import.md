@@ -1,11 +1,11 @@
 ---
 id: annex-5-pipeline-program-import
-title: "Annex 5: PipeLine Program Import"
-sidebar_label: "Annex 5: PipeLine Program Import"
+title: "5. PipeLine Program Import"
+sidebar_label: "5. PipeLine Program Import"
 sidebar_position: 17
 ---
 
-# Annex 5: PipeLine Program Import
+# 5. PipeLine Program Import
 
 In certain cases, users will be granted a special set of credentials that can import PipeLine databases if they desire to set up their program this way (see Setting up a new program in Annex 1).
 

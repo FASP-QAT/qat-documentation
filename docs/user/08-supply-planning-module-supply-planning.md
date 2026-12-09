@@ -1,6 +1,6 @@
 ---
 id: supply-planning-module-supply-planning
-title: "5. Supply Planning Module: Supply Planning"
+title: "4. Supply Planning"
 sidebar_label: "4. Supply Planning"
 sidebar_position: 6
 ---

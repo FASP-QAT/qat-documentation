@@ -1,6 +1,6 @@
 ---
 id: supply-planning-module-reports
-title: "6. Supply Planning Module: Reports"
+title: "5. Reports"
 sidebar_label: "5. Reports"
 sidebar_position: 7
 ---

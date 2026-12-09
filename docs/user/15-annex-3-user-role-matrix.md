@@ -1,11 +1,11 @@
 ---
 id: annex-3-user-role-matrix
-title: "Annex 3: User Role Matrix"
-sidebar_label: "Annex 3: User Role Matrix"
+title: "3. User Role Matrix"
+sidebar_label: "3. User Role Matrix"
 sidebar_position: 15
 ---
 
-# Annex 3: User Role Matrix
+# 3. User Role Matrix
 
 This matrix defines the permissions for every role within QAT. Permissions are categorized by functional area.
 

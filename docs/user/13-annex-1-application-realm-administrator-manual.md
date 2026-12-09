@@ -1,11 +1,11 @@
 ---
 id: annex-1-application-realm-administrator-manual
-title: "Annex 1: Application & Realm Administrator Manual"
-sidebar_label: "Annex 1: Admin Manual"
+title: "1. Admin Manual"
+sidebar_label: "1. Admin Manual"
 sidebar_position: 13
 ---
 
-# Annex I: Application & Realm Administrator Manual
+# 1. Admin Manual
 
 **Overview**
 
