@@ -129,7 +129,7 @@ const config = {
           },
           {
             type: 'doc',
-            docId: 'user/getting-started',
+            docId: 'user/acronyms',
             label: 'User Manual',
             position: 'left',
           },
