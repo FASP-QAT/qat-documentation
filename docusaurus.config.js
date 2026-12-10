@@ -43,6 +43,8 @@ const config = {
     uploadDate: UPLOAD_DATE,
   },
 
+  clientModules: ['./src/clientModules/dynamicLoginLink.js'],
+
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
