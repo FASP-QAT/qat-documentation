@@ -277,7 +277,7 @@ const sidebars = {
       collapsible: true,
       collapsed: true,
       items: [
-        { type: 'doc', id: 'product/faqs-general', label: '1. General' },
+        { type: 'doc', id: 'product/faqs-general', label: '1. General', key: 'product-faqs-general' },
         { type: 'doc', id: 'product/faqs-accessing-qat', label: '2. Accessing QAT' },
         { type: 'doc', id: 'product/faqs-data-security', label: '3. Data Security' },
         { type: 'doc', id: 'product/faqs-standalone-instances', label: '4. Standalone Instances' },
@@ -302,7 +302,7 @@ const sidebars = {
       collapsible: true,
       collapsed: true,
       items: [
-        { type: 'doc', id: 'product/comms-general', label: '1. General' },
+        { type: 'doc', id: 'product/comms-general', label: '1. General', key: 'product-comms-general' },
         { type: 'doc', id: 'product/comms-announcements', label: '2. Announcements' },
         { type: 'doc', id: 'product/comms-change-requests', label: '3. Change Requests' },
       ],
