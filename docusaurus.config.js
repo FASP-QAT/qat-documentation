@@ -129,11 +129,16 @@ const config = {
           },
           {
             type: 'doc',
-            docId: 'user/acronyms',
+            docId: 'user/welcome',
             label: 'User Manual',
             position: 'left',
           },
-
+          {
+            type: 'docSidebar',
+            sidebarId: 'resourcesSidebar',
+            label: 'Resources',
+            position: 'left',
+          },
           {
             type: 'docSidebar',
             sidebarId: 'developerSidebar',
@@ -145,6 +150,7 @@ const config = {
             href: 'https://www.quantificationanalytics.org/login',
             label: 'User Login',
             position: 'right',
+            className: 'navbar-login-link',
           },
           {
             href: 'https://github.com/FASP-QAT',

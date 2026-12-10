@@ -1,11 +1,11 @@
 ---
 id: getting-started
-title: "2. Getting Started"
-sidebar_label: "2. Getting Started"
-sidebar_position: 1
+title: "3. Getting Started"
+sidebar_label: "3. Getting Started"
+sidebar_position: 2
 ---
 
-# 2. Getting Started
+# 3. Getting Started
 
 ## A. System Requirements
 

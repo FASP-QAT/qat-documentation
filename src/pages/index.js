@@ -173,7 +173,7 @@ function HomeTiles() {
     {
       title: 'About',
       icon: 'fa-solid fa-circle-info',
-      link: '/docs/product/intro',
+      link: '/docs/product/what-is-qat',
       isExternal: false,
     },
     {

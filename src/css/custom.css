@@ -366,3 +366,23 @@ html[data-theme="dark"] .header-github-link:before {
   background-color: var(--custom-accent-dark);
   text-decoration: none !important;
 }
+
+@media (max-width: 996px) {
+  .navbar__item.navbar-login-link {
+    display: flex !important;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    margin-right: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: var(--ifm-color-primary);
+    color: #ffffff !important;
+    border-radius: 0.25rem;
+    white-space: nowrap;
+  }
+
+  .navbar__item.navbar-login-link:hover {
+    background-color: var(--ifm-color-primary-dark);
+    color: #ffffff !important;
+  }
+}

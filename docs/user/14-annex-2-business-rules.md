@@ -1,5 +1,5 @@
----
 id: annex-2-business-rules
+---
 title: "2. Business Rules"
 sidebar_label: "2. Business Rules"
 sidebar_position: 14
@@ -834,3 +834,47 @@ After checking all the conditions, QAT checks to see if any records that have a 
 </div>
 
 2. **Consumption (Forecasting) and Trees:** This does not apply since only the modified date is compared for these two data types
+
+## D. User Account Inactivity & Reminder Emails
+
+QAT automatically sends inactivity reminder emails and deactivates inactive user accounts based on two Realm Settings:
+
+* **Reminder Threshold (Days):** The number of consecutive inactive days before reminder emails begin. Must be smaller than the Account Expiry Threshold.
+* **Account Expiry Threshold (Days):** The number of consecutive days of inactivity (measured from the user's last login date, or account creation date if they have never logged in) before the account is automatically deactivated.
+
+### 1. Reminder Email Schedule & Formulas
+
+Let **Reminder Window** be the number of days between the start of reminders and account expiry:
+
+**Formula:**
+* *Reminder Window = Account Expiry Threshold − Reminder Threshold*
+* *Days Remaining = Account Expiry Threshold − Days Inactive*
+
+Up to four reminder emails are sent at the following intervals before account expiry (using integer division, rounded down):
+
+* **Email 1:** *Reminder Window* days before expiry (i.e., at *Reminder Threshold* days of inactivity)
+* **Email 2:** *Reminder Window / 2* days before expiry
+* **Email 3:** *Reminder Window / 4* days before expiry
+* **Email 4:** *1* day prior to Account Expiry Threshold (sent when *Reminder Window / 4 > 1*)
+* **Account Expiry (Lockout):** Triggered when *Days Inactive ≥ Account Expiry Threshold*
+
+> **Note:** Logging in (or having an administrator reactivate an auto-inactivated account) resets both the inactivity timer and the reminder email counter. If the Reminder Window is small (e.g., fewer than 8 days, so *Reminder Window / 4 ≤ 1*), Email 3 already falls on 1 day prior to expiry and no separate Email 4 is sent.
+
+### 2. Examples
+
+**Example 1 (Default Settings: Reminder Threshold = 60 days, Account Expiry Threshold = 90 days)**
+* *Reminder Window = 90 − 60 = 30 days*
+  * **Email 1:** `30` days before expiry → **Day 60** of inactivity
+  * **Email 2:** `30 / 2 = 15` days before expiry → **Day 75** of inactivity (`90 − 15`)
+  * **Email 3:** `30 / 4 = 7` days before expiry → **Day 83** of inactivity (`90 − 7`)
+  * **Email 4:** `1` day before expiry → **Day 89** of inactivity (`90 − 1`)
+  * **Account Expiry:** **Day 90** of inactivity
+
+**Example 2 (Custom Settings: Reminder Threshold = 30 days, Account Expiry Threshold = 50 days)**
+* *Reminder Window = 50 − 30 = 20 days*
+  * **Email 1:** `20` days before expiry → **Day 30** of inactivity
+  * **Email 2:** `20 / 2 = 10` days before expiry → **Day 40** of inactivity (`50 − 10`)
+  * **Email 3:** `20 / 4 = 5` days before expiry → **Day 45** of inactivity (`50 − 5`)
+  * **Email 4:** `1` day before expiry → **Day 49** of inactivity (`50 − 1`)
+  * **Account Expiry:** **Day 50** of inactivity
+
