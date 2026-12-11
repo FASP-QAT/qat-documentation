@@ -179,7 +179,7 @@ function HomeTiles() {
     {
       title: 'User Manual',
       icon: 'fa-solid fa-book-open',
-      link: '/docs/user/getting-started',
+      link: '/docs/user/welcome',
       isExternal: false,
     },
     {
