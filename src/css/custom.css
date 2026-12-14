@@ -371,22 +371,25 @@ html[data-theme="dark"] .header-github-link:before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.35rem 1.25rem;
+  padding: 0.4rem 1.25rem;
   font-size: 0.9rem;
-  font-weight: 500;
-  background-color: #e1effa;
-  color: #111827 !important;
-  border: 1px solid #b8c4ce;
+  font-weight: 600;
+  background-color: #002F6C;
+  color: #ffffff !important;
+  border: 1px solid #002F6C;
   border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   white-space: nowrap;
   text-decoration: none !important;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .navbar__item.navbar-login-link:hover {
-  background-color: #d0e4f5;
-  border-color: #9fb0be;
-  color: #111827 !important;
+  background-color: #00408f;
+  border-color: #00408f;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  color: #ffffff !important;
   text-decoration: none !important;
 }
 
