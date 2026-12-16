@@ -393,8 +393,34 @@ html[data-theme="dark"] .header-github-link:before {
   text-decoration: none !important;
 }
 
+.navbar__item.navbar-login-link-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 1.25rem;
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: #e1effa;
+  color: #000000 !important;
+  border: 1px solid #b8c4ce;
+  border-radius: 6px;
+  white-space: nowrap;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.navbar__item.navbar-login-link-light:hover {
+  background-color: #d0e4f5;
+  border-color: #9fb0be;
+  color: #000000 !important;
+  text-decoration: none !important;
+}
+
 @media (max-width: 996px) {
-  .navbar__item.navbar-login-link {
+  .navbar__item.navbar-login-link,
+  .navbar__item.navbar-login-link-light {
     display: flex !important;
     padding: 0.25rem 0.75rem;
     margin-right: 0.4rem;
