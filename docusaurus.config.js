@@ -153,12 +153,6 @@ const config = {
             className: 'navbar-login-link',
           },
           {
-            href: 'https://www.quantificationanalytics.org/login',
-            label: 'User Login',
-            position: 'right',
-            className: 'navbar-login-link-light',
-          },
-          {
             href: 'https://github.com/FASP-QAT',
             className: 'header-github-link',
             position: 'right',
